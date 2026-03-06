@@ -228,13 +228,6 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
 
     if (typeof lucide !== "undefined") lucide.createIcons();
-
-    document.querySelectorAll(".add-to-cart-btn").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        addToCart(parseInt(btn.getAttribute("data-id")));
-      });
-    });
   }
 
   // -- Pagination (Tesery Minimalist) --
@@ -446,6 +439,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
   if (closeMenu) closeMenu.addEventListener("click", hideMenu);
+
+  // Global Cart Event Delegation
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".add-to-cart-btn");
+    if (btn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = btn.getAttribute("data-id");
+      if (id) {
+        addToCart(parseInt(id));
+      }
+    }
+  });
+
   // -- Mega Menu Content Switching (Ref: Screen 1 & 4) --
   const sidebarLinks = document.querySelectorAll("[data-nav-item]");
   const navPanes = document.querySelectorAll("[data-nav-content]");
