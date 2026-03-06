@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refund Policy | Daverse Rides</title>
+    <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Sticky Chat Assistant -->
+    <div class="fixed bottom-6 right-6 z-[100] flex flex-col items-end gap-3 group/chat">
+        <!-- Tooltip -->
+        <div class="bg-white px-4 py-2 rounded-xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover/chat:opacity-100 group-hover/chat:visible transition-all duration-300 translate-y-2 group-hover/chat:translate-y-0">
+            <p class="text-[12px] font-bold text-black whitespace-nowrap">How can we help you?</p>
+        </div>
+        <!-- Button -->
+        <button class="w-14 h-14 bg-teseryBlue text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform relative overflow-hidden">
+            <i data-lucide="message-square" class="w-6 h-6"></i>
+            <span class="absolute top-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+        </button>
+    </div>
+    <!-- Cart Drawer Setup -->
+    <div id="cart-drawer" class="fixed inset-0 z-[100] invisible pointer-events-none transition-all duration-300">
+        <div id="cart-overlay" class="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300"></div>
+        <div id="cart-content"
+            class="absolute right-0 top-0 h-full w-[400px] max-w-full bg-white shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+                <h3 class="font-bold text-lg font-heading">Shopping Bag</h3>
+                <button id="close-cart" class="text-gray-400 hover:text-black"><i data-lucide="x"
+                        class="w-5 h-5"></i></button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
+            <div class="p-6 border-t border-gray-100 bg-teseryBg">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="font-bold text-sm text-textLight uppercase tracking-wide">Subtotal</span>
+                    <span id="cart-total" class="font-bold text-xl text-teseryBlue">$0</span>
+                </div>
+                <button
+                    class="w-full bg-black text-white font-bold py-3 text-sm uppercase tracking-widest hover:bg-teseryBlue transition-colors">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[110] bg-white translate-x-full transition-transform duration-500 invisible">
+        <div class="flex flex-col p-8 gap-6 text-lg font-bold">
+            <button class="self-end mb-4"><i data-lucide="x" class="w-6 h-6"></i></button>
+            <a href="explore.html" class="hover:text-teseryBlue border-b pb-4">Products</a>
+            <a href="explore.html" class="hover:text-teseryBlue border-b pb-4">Brands</a>
+            <a href="explore.html" class="hover:text-teseryBlue border-b pb-4">For Riders</a>
+            <a href="procedures.html" class="hover:text-teseryBlue border-b pb-4">Guides</a>
+            <a href="contact.html" class="hover:text-teseryBlue border-b pb-4">Support</a>
+        </div>
+    </div>
+<script type="module" src="./js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            new Swiper('.announcement-slider', {
+                loop: true,
+                speed: 800,
+                autoplay: {
+                    delay: 4000,
+                    disableOnInteraction: false,
+                },
+                navigation: {
+                    nextEl: '.ann-next',
+                    prevEl: '.ann-prev',
+                },
+            });
+
+            // 3D Carousel Implementation (Faithful to Original Snippet with Infinite Loop)
+            (function() {
+                "use strict";
+
+                var carousel = document.getElementsByClassName('carousel-3d')[0],
+                    slider = carousel.getElementsByClassName('carousel-3d__slider')[0],
+                    items = carousel.getElementsByClassName('carousel-3d__slider__item'),
+                    prevBtn = carousel.getElementsByClassName('carousel-3d__prev')[0],
+                    nextBtn = carousel.getElementsByClassName('carousel-3d__next')[0];
+
+                var width, height, originalCount,
+                    currIndex = 1,
+                    isTransitioning = false,
+                    interval, intervalTime = 4000;
+
+                function init() {
+                    // Pre-cloning to create infinite loop
+                    originalCount = items.length;
+                    var originalItems = Array.from(items);
+                    
+                    // Clone items at the end
+                    originalItems.forEach(item => {
+                        let clone = item.cloneNode(true);
+                        slider.appendChild(clone);
+                    });
+                    
+                    // Clone items at the beginning
+                    originalItems.slice().reverse().forEach(item => {
+                        let clone = item.cloneNode(true);
+                        slider.insertBefore(clone, slider.firstChild);
+                    });
+
+                    // Set starting index to the first real item (offset by cloning)
+                    currIndex = originalCount + 1;
+                    
+                    resize();
+                    move(currIndex, false); // No animation on start
+                    bindEvents();
+                    timer();
+                    
+                    // Re-initialize Lucide for clones
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                }
+
+                function resize() {
+                    width = Math.max(window.innerWidth * .28, 280);
+                    if (window.innerWidth < 768) width = window.innerWidth * 0.9;
+                    if (window.innerWidth >= 1280) width = 400;
+                    
+                    height = 430;
+                    slider.style.width = (width * items.length) + "px";
+
+                    for (var i = 0; i < items.length; i++) {
+                        items[i].style.width = (width - 30) + "px";
+                        items[i].style.height = height + "px";
+                    }
+                    move(currIndex, false);
+                }
+
+                function move(index, animate = true) {
+                    if (isTransitioning && animate) return;
+                    
+                    if (animate) {
+                        slider.style.transition = "transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)";
+                        isTransitioning = true;
+                    } else {
+                        slider.style.transition = "none";
+                    }
+
+                    currIndex = index;
+
+                    // Apply 3D styling to all items (Original + Clones)
+                    for (var i = 0; i < items.length; i++) {
+                        let item = items[i],
+                            box = item.getElementsByClassName('item__3d-frame')[0];
+                        if (i == (index - 1)) {
+                            item.classList.add('carousel-3d__slider__item--active');
+                            box.style.transform = "perspective(1200px) translate3d(0, 0, 40px)";
+                            item.style.opacity = "1";
+                            item.style.zIndex = "10";
+                        } else {
+                            item.classList.remove('carousel-3d__slider__item--active');
+                            var rot = (i < (index - 1) ? 35 : -35);
+                            box.style.transform = "perspective(1200px) rotateY(" + rot + "deg) translate3d(0, 0, -50px)";
+                            item.style.opacity = "0.7";
+                            item.style.zIndex = "5";
+                        }
+                    }
+
+                    var viewportWidth = carousel.querySelector('.carousel-3d__body').offsetWidth;
+                    var translate = (index - 1) * -width + (viewportWidth / 2) - (width / 2);
+                    slider.style.transform = "translate3d(" + translate + "px, 0, 0)";
+
+                    if (animate) {
+                        setTimeout(() => {
+                            checkInfiniteLoop();
+                            isTransitioning = false;
+                        }, 800);
+                    }
+                }
+
+                function checkInfiniteLoop() {
+                    slider.style.transition = "none";
+                    if (currIndex <= originalCount) {
+                        move(currIndex + originalCount, false);
+                    } else if (currIndex > originalCount * 2) {
+                        move(currIndex - originalCount, false);
+                    }
+                    // Force reflow
+                    slider.offsetHeight;
+                }
+
+                function timer() {
+                    clearInterval(interval);
+                    interval = setInterval(() => {
+                        move(currIndex + 1);
+                    }, intervalTime);
+                }
+
+                function prev() {
+                    move(currIndex - 1);
+                    timer();
+                }
+
+                function next() {
+                    move(currIndex + 1);
+                    timer();
+                }
+
+                function bindEvents() {
+                    window.addEventListener('resize', resize);
+                    prevBtn.addEventListener('click', prev);
+                    nextBtn.addEventListener('click', next);
+                }
+
+                init();
+            })();
+
+            // Ensure icons are initialized
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+    </script>
+
+
+<!-- Sticky Chat Assistant -->
+    <div class="fixed bottom-6 right-6 z-[100] flex flex-col items-end gap-3 group/chat">
+        <!-- Tooltip -->
+        <div class="bg-white px-4 py-2 rounded-xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover/chat:opacity-100 group-hover/chat:visible transition-all duration-300 translate-y-2 group-hover/chat:translate-y-0">
+            <p class="text-[12px] font-bold text-black whitespace-nowrap">How can we help you?</p>
+        </div>
+        <!-- Button -->
+        <button class="w-14 h-14 bg-teseryBlue text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform relative overflow-hidden">
+            <i data-lucide="message-square" class="w-6 h-6"></i>
+            <span class="absolute top-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
+        </button>
+    </div>
+    <!-- Cart Drawer Setup -->
+    <div id="cart-drawer" class="fixed inset-0 z-[100] invisible pointer-events-none transition-all duration-300">
+        <div id="cart-overlay" class="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300"></div>
+        <div id="cart-content"
+            class="absolute right-0 top-0 h-full w-[400px] max-w-full bg-white shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+                <h3 class="font-bold text-lg font-heading">Shopping Bag</h3>
+                <button id="close-cart" class="text-gray-400 hover:text-black"><i data-lucide="x"
+                        class="w-5 h-5"></i></button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
+            <div class="p-6 border-t border-gray-100 bg-teseryBg">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="font-bold text-sm text-textLight uppercase tracking-wide">Subtotal</span>
+                    <span id="cart-total" class="font-bold text-xl text-teseryBlue">$0</span>
+                </div>
+                <button
+                    class="w-full bg-black text-white font-bold py-3 text-sm uppercase tracking-widest hover:bg-teseryBlue transition-colors">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[110] bg-white translate-x-full transition-transform duration-500 invisible">
+        <div class="flex flex-col p-8 gap-6 text-lg font-bold">
+            <button class="self-end mb-4"><i data-lucide="x" class="w-6 h-6"></i></button>
+            <a href="explore.html" class="hover:text-teseryBlue border-b pb-4">Products</a>
+            <a href="explore.html" class="hover:text-teseryBlue border-b pb-4">Brands</a>
+            <a href="explore.html" class="hover:text-teseryBlue border-b pb-4">For Riders</a>
+            <a href="procedures.html" class="hover:text-teseryBlue border-b pb-4">Guides</a>
+            <a href="contact.html" class="hover:text-teseryBlue border-b pb-4">Support</a>
+        </div>
+    </div>
+<script type="module" src="./js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            new Swiper('.announcement-slider', {
+                loop: true,
+                speed: 800,
+                autoplay: {
+                    delay: 4000,
+                    disableOnInteraction: false,
+                },
+                navigation: {
+                    nextEl: '.ann-next',
+                    prevEl: '.ann-prev',
+                },
+            });
+
+            // 3D Carousel Implementation (Faithful to Original Snippet with Infinite Loop)
+            (function() {
+                "use strict";
+
+                var carousel = document.getElementsByClassName('carousel-3d')[0],
+                    slider = carousel.getElementsByClassName('carousel-3d__slider')[0],
+                    items = carousel.getElementsByClassName('carousel-3d__slider__item'),
+                    prevBtn = carousel.getElementsByClassName('carousel-3d__prev')[0],
+                    nextBtn = carousel.getElementsByClassName('carousel-3d__next')[0];
+
+                var width, height, originalCount,
+                    currIndex = 1,
+                    isTransitioning = false,
+                    interval, intervalTime = 4000;
+
+                function init() {
+                    // Pre-cloning to create infinite loop
+                    originalCount = items.length;
+                    var originalItems = Array.from(items);
+                    
+                    // Clone items at the end
+                    originalItems.forEach(item => {
+                        let clone = item.cloneNode(true);
+                        slider.appendChild(clone);
+                    });
+                    
+                    // Clone items at the beginning
+                    originalItems.slice().reverse().forEach(item => {
+                        let clone = item.cloneNode(true);
+                        slider.insertBefore(clone, slider.firstChild);
+                    });
+
+                    // Set starting index to the first real item (offset by cloning)
+                    currIndex = originalCount + 1;
+                    
+                    resize();
+                    move(currIndex, false); // No animation on start
+                    bindEvents();
+                    timer();
+                    
+                    // Re-initialize Lucide for clones
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                }
+
+                function resize() {
+                    width = Math.max(window.innerWidth * .28, 280);
+                    if (window.innerWidth < 768) width = window.innerWidth * 0.9;
+                    if (window.innerWidth >= 1280) width = 400;
+                    
+                    height = 430;
+                    slider.style.width = (width * items.length) + "px";
+
+                    for (var i = 0; i < items.length; i++) {
+                        items[i].style.width = (width - 30) + "px";
+                        items[i].style.height = height + "px";
+                    }
+                    move(currIndex, false);
+                }
+
+                function move(index, animate = true) {
+                    if (isTransitioning && animate) return;
+                    
+                    if (animate) {
+                        slider.style.transition = "transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)";
+                        isTransitioning = true;
+                    } else {
+                        slider.style.transition = "none";
+                    }
+
+                    currIndex = index;
+
+                    // Apply 3D styling to all items (Original + Clones)
+                    for (var i = 0; i < items.length; i++) {
+                        let item = items[i],
+                            box = item.getElementsByClassName('item__3d-frame')[0];
+                        if (i == (index - 1)) {
+                            item.classList.add('carousel-3d__slider__item--active');
+                            box.style.transform = "perspective(1200px) translate3d(0, 0, 40px)";
+                            item.style.opacity = "1";
+                            item.style.zIndex = "10";
+                        } else {
+                            item.classList.remove('carousel-3d__slider__item--active');
+                            var rot = (i < (index - 1) ? 35 : -35);
+                            box.style.transform = "perspective(1200px) rotateY(" + rot + "deg) translate3d(0, 0, -50px)";
+                            item.style.opacity = "0.7";
+                            item.style.zIndex = "5";
+                        }
+                    }
+
+                    var viewportWidth = carousel.querySelector('.carousel-3d__body').offsetWidth;
+                    var translate = (index - 1) * -width + (viewportWidth / 2) - (width / 2);
+                    slider.style.transform = "translate3d(" + translate + "px, 0, 0)";
+
+                    if (animate) {
+                        setTimeout(() => {
+                            checkInfiniteLoop();
+                            isTransitioning = false;
+                        }, 800);
+                    }
+                }
+
+                function checkInfiniteLoop() {
+                    slider.style.transition = "none";
+                    if (currIndex <= originalCount) {
+                        move(currIndex + originalCount, false);
+                    } else if (currIndex > originalCount * 2) {
+                        move(currIndex - originalCount, false);
+                    }
+                    // Force reflow
+                    slider.offsetHeight;
+                }
+
+                function timer() {
+                    clearInterval(interval);
+                    interval = setInterval(() => {
+                        move(currIndex + 1);
+                    }, intervalTime);
+                }
+
+                function prev() {
+                    move(currIndex - 1);
+                    timer();
+                }
+
+                function next() {
+                    move(currIndex + 1);
+                    timer();
+                }
+
+                function bindEvents() {
+                    window.addEventListener('resize', resize);
+                    prevBtn.addEventListener('click', prev);
+                    nextBtn.addEventListener('click', next);
+                }
+
+                init();
+            })();
+
+            // Ensure icons are initialized
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+    </script>
+
