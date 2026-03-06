@@ -1080,6 +1080,7 @@
         </div>
     </div>
 
+    <!-- Load products first as a plain global, then the page scripts -->
     <script src="./js/products.js"></script>
     <script type="module" src="./js/script.js"></script>
     <script>
@@ -1093,7 +1094,256 @@
             if (typeof lucide !== 'undefined') lucide.createIcons();
         });
     </script>
-    <script src="./js/products.js" onload="window.exploreReady && window.exploreReady()"></script>
-    <script src="./js/explore.js"></script>
+
+    <!-- Explore Page: Product Catalog Logic (Inline for reliability) -->
+    <script>
+    (function() {
+        var PER_PAGE = 6;
+        var currentPage = 1;
+        var activeBrands = [];
+        var activeCategories = [];
+        var maxPrice = 9999;
+        var sortBy = 'best';
+        var filteredItems = [];
+
+        function init() {
+            var prods = window.products;
+            if (!prods || prods.length === 0) {
+                console.error('products not loaded!');
+                return;
+            }
+
+            filteredItems = prods.slice();
+
+            // Bind brand filters
+            document.querySelectorAll('.filter-brand-label').forEach(function(label) {
+                label.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var brand = label.getAttribute('data-brand');
+                    var idx = activeBrands.indexOf(brand);
+                    if (idx > -1) {
+                        activeBrands.splice(idx, 1);
+                        setCheckbox(label, false);
+                    } else {
+                        activeBrands.push(brand);
+                        setCheckbox(label, true);
+                    }
+                    applyFilters();
+                });
+            });
+
+            // Bind category filters
+            document.querySelectorAll('.filter-cat-label').forEach(function(label) {
+                label.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var cat = label.getAttribute('data-cat');
+                    var idx = activeCategories.indexOf(cat);
+                    if (idx > -1) {
+                        activeCategories.splice(idx, 1);
+                        setCheckbox(label, false);
+                    } else {
+                        activeCategories.push(cat);
+                        setCheckbox(label, true);
+                    }
+                    applyFilters();
+                });
+            });
+
+            // Price range
+            var priceInput = document.getElementById('price-range-input');
+            var priceLabel = document.getElementById('price-range-label');
+            if (priceInput) {
+                priceInput.addEventListener('input', function() {
+                    maxPrice = parseInt(priceInput.value);
+                    if (priceLabel) priceLabel.textContent = maxPrice >= 1000 ? '$1000+' : '$' + maxPrice;
+                    applyFilters();
+                });
+            }
+
+            // Sort
+            var sortSel = document.getElementById('sort-select');
+            if (sortSel) {
+                sortSel.addEventListener('change', function() {
+                    sortBy = sortSel.value;
+                    applyFilters();
+                });
+            }
+
+            // Clear all
+            var clearBtn = document.getElementById('filter-clear-btn');
+            if (clearBtn) {
+                clearBtn.addEventListener('click', function() {
+                    activeBrands = [];
+                    activeCategories = [];
+                    maxPrice = 9999;
+                    sortBy = 'best';
+                    if (sortSel) sortSel.value = 'best';
+                    if (priceInput) priceInput.value = 1000;
+                    if (priceLabel) priceLabel.textContent = '$1000+';
+                    document.querySelectorAll('.filter-brand-label, .filter-cat-label').forEach(function(l) {
+                        setCheckbox(l, false);
+                    });
+                    applyFilters();
+                });
+            }
+
+            // Initial render
+            applyFilters();
+        }
+
+        function setCheckbox(label, active) {
+            var box = label.querySelector('.filter-checkbox');
+            if (!box) return;
+            var icon = box.querySelector('i');
+            if (active) {
+                box.classList.add('border-teseryBlue', 'bg-teseryBlue');
+                box.classList.remove('border-gray-200');
+                if (icon) { icon.classList.remove('opacity-0'); icon.classList.add('text-white'); icon.classList.remove('text-teseryBlue'); }
+            } else {
+                box.classList.remove('border-teseryBlue', 'bg-teseryBlue');
+                box.classList.add('border-gray-200');
+                if (icon) { icon.classList.add('opacity-0', 'text-teseryBlue'); icon.classList.remove('text-white'); }
+            }
+        }
+
+        function applyFilters() {
+            var prods = window.products || [];
+            filteredItems = prods.filter(function(p) {
+                if (activeBrands.length > 0) {
+                    var bMatch = activeBrands.some(function(b) {
+                        return p.brand.toLowerCase().indexOf(b) !== -1;
+                    });
+                    if (!bMatch) return false;
+                }
+                if (activeCategories.length > 0) {
+                    var type = p.type.toLowerCase();
+                    var catMatch = activeCategories.some(function(cat) {
+                        if (cat === 'performance') return ['sport','race','naked','supersport'].indexOf(type) !== -1;
+                        if (cat === 'aesthetics') return ['retro','cruiser','adventure','scrambler','touring'].indexOf(type) !== -1;
+                        if (cat === 'electronics') return ['electric','hybrid'].indexOf(type) !== -1;
+                        return false;
+                    });
+                    if (!catMatch) return false;
+                }
+                if (p.price > maxPrice) return false;
+                return true;
+            });
+
+            if (sortBy === 'low') filteredItems.sort(function(a,b){ return a.price - b.price; });
+            else if (sortBy === 'high') filteredItems.sort(function(a,b){ return b.price - a.price; });
+            else if (sortBy === 'new') filteredItems.sort(function(a,b){ return b.year - a.year; });
+            else filteredItems.sort(function(a,b){ return a.id - b.id; });
+
+            currentPage = 1;
+            renderProducts();
+            renderPagination();
+        }
+
+        function renderProducts() {
+            var grid = document.getElementById('explore-product-grid');
+            var countEl = document.getElementById('results-count');
+            if (!grid) return;
+
+            var start = (currentPage - 1) * PER_PAGE;
+            var page = filteredItems.slice(start, start + PER_PAGE);
+
+            if (countEl) {
+                if (filteredItems.length === 0) {
+                    countEl.textContent = 'No results found';
+                } else {
+                    var end = Math.min(start + PER_PAGE, filteredItems.length);
+                    countEl.textContent = 'Showing ' + (start + 1) + '\u2013' + end + ' of ' + filteredItems.length + ' Results';
+                }
+            }
+
+            if (page.length === 0) {
+                grid.innerHTML = '<div class="col-span-full py-20 text-center text-gray-400 font-bold uppercase tracking-widest text-xs">No products match. Try clearing filters.</div>';
+                return;
+            }
+
+            grid.innerHTML = page.map(function(p) {
+                var isHot = p.price < 150;
+                var isNew = p.year >= 2024 && !isHot;
+                var badge = isHot
+                    ? '<span class="absolute top-3 left-3 bg-red-600 text-white text-[9px] font-black uppercase px-2 py-0.5 rounded-sm z-10">HOT</span>'
+                    : isNew
+                    ? '<span class="absolute top-3 left-3 bg-teseryBlue text-white text-[9px] font-black uppercase px-2 py-0.5 rounded-sm z-10">NEW</span>'
+                    : '';
+                var orig = Math.floor(p.price * 1.25);
+                var strikeHtml = (isHot || isNew) ? '<span class="text-[11px] font-bold text-gray-300 line-through">$' + orig + '</span>' : '';
+
+                return '<div class="group flex flex-col bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:border-teseryBlue/40 transition-all duration-300 overflow-hidden">' +
+                    '<div class="relative aspect-[4/3] bg-gray-50 overflow-hidden flex items-center justify-center">' +
+                        badge +
+                        '<button class="absolute top-3 right-3 w-8 h-8 bg-white/90 rounded-full flex items-center justify-center shadow hover:bg-red-100 hover:text-red-500 transition-colors z-10">' +
+                            '<i data-lucide="heart" class="w-4 h-4 pointer-events-none"></i>' +
+                        '</button>' +
+                        '<img src="' + p.image + '" alt="' + p.name + '" class="w-[80%] h-[80%] object-contain group-hover:scale-110 transition-transform duration-700" onerror="this.style.opacity=\'0.2\'">' +
+                    '</div>' +
+                    '<div class="p-5 space-y-2">' +
+                        '<p class="text-[10px] font-black uppercase tracking-widest text-teseryBlue">' + p.brand + ' &middot; ' + p.type + '</p>' +
+                        '<h5 class="text-[13px] font-black uppercase leading-snug tracking-tight text-black line-clamp-2 cursor-pointer hover:text-teseryBlue transition-colors">' + p.name + '</h5>' +
+                        '<p class="text-[10px] text-gray-400 font-medium">' + p.year + ' &middot; ' + p.capacity + ' &middot; ' + p.transmission + '</p>' +
+                        '<div class="flex items-center justify-between pt-2">' +
+                            '<div class="flex items-baseline gap-2">' +
+                                '<span class="text-[17px] font-black text-black">$' + p.price + '</span>' +
+                                strikeHtml +
+                            '</div>' +
+                            '<button class="add-to-cart-btn w-10 h-10 bg-black text-white hover:bg-teseryBlue rounded-xl flex items-center justify-center transition-all shadow" data-id="' + p.id + '" title="Add to cart">' +
+                                '<i data-lucide="plus" class="w-5 h-5 pointer-events-none"></i>' +
+                            '</button>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function renderPagination() {
+            var container = document.getElementById('explore-pagination-container');
+            if (!container) return;
+            var totalPages = Math.ceil(filteredItems.length / PER_PAGE);
+            if (totalPages <= 1) { container.innerHTML = ''; return; }
+
+            var html = '<button class="ep-prev w-10 h-10 border border-gray-200 rounded-xl flex items-center justify-center hover:border-black hover:text-black transition-all' + (currentPage === 1 ? ' opacity-40 pointer-events-none' : '') + '"><i data-lucide="chevron-left" class="w-4 h-4 pointer-events-none"></i></button>';
+
+            for (var i = 1; i <= totalPages; i++) {
+                var show = (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1));
+                var ellipsis = (i === currentPage - 2 || i === currentPage + 2);
+                if (show) {
+                    html += '<button class="ep-page w-10 h-10 border rounded-xl flex items-center justify-center font-bold transition-all ' + (i === currentPage ? 'border-black bg-black text-white' : 'border-gray-200 text-black hover:border-black') + '" data-page="' + i + '">' + i + '</button>';
+                } else if (ellipsis) {
+                    html += '<span class="px-1 font-black text-gray-300">&hellip;</span>';
+                }
+            }
+
+            html += '<button class="ep-next w-10 h-10 border border-gray-200 rounded-xl flex items-center justify-center hover:border-black hover:text-black transition-all' + (currentPage === totalPages ? ' opacity-40 pointer-events-none' : '') + '"><i data-lucide="chevron-right" class="w-4 h-4 pointer-events-none"></i></button>';
+            container.innerHTML = html;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            container.querySelectorAll('.ep-page').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    currentPage = parseInt(btn.getAttribute('data-page'));
+                    renderProducts();
+                    renderPagination();
+                    document.getElementById('explore-product-grid').scrollIntoView({behavior:'smooth', block:'start'});
+                });
+            });
+            var prev = container.querySelector('.ep-prev');
+            if (prev) prev.addEventListener('click', function() { if(currentPage>1){currentPage--;renderProducts();renderPagination();} });
+            var next = container.querySelector('.ep-next');
+            if (next) next.addEventListener('click', function() { if(currentPage<totalPages){currentPage++;renderProducts();renderPagination();} });
+        }
+
+        // Run when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+    </script>
 </body>
 </html>
+
