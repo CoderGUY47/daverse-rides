@@ -1,4 +1,5 @@
-import products from "./products.js";
+// products is loaded as a global via products.js plain script (loaded before this file in HTML)
+
 
 document.addEventListener("DOMContentLoaded", () => {
     // ---- Selectors (all id-based now for reliability) ----
@@ -15,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!grid) return; // only run on explore.html
 
     // ---- State ----
+    const products = window.products || [];
     let activeBrands   = new Set();
     let activeCategories = new Set();
     let maxPrice       = 1000;

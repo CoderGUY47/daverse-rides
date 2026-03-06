@@ -1,4 +1,5 @@
-import products from "./products.js";
+// products is loaded as a global via products.js plain script
+const products = window.products || [];
 
 /**
  * CONFIGURATION

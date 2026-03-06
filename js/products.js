@@ -1320,4 +1320,6 @@ const products = [
   },
 ];
 
-export default products;
+// Always expose as a global so plain scripts can access it
+window.products = products;
+
