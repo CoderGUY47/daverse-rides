@@ -11,7 +11,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "155cc",
     image:
-      "https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 2,
@@ -24,7 +24,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "155cc",
     image:
-      "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 3,
@@ -37,7 +37,7 @@ const products = [
     transmission: "5 Speed",
     capacity: "149cc",
     image:
-      "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 4,
@@ -50,7 +50,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "155cc",
     image:
-      "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 5,
@@ -63,7 +63,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "321cc",
     image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 6,
@@ -76,7 +76,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "321cc",
     image:
-      "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-1.jpg",
   },
   {
     id: 7,
@@ -89,7 +89,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "689cc",
     image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 8,
@@ -102,7 +102,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "689cc",
     image:
-      "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 9,
@@ -115,7 +115,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "689cc",
     image:
-      "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 10,
@@ -128,7 +128,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "998cc",
     image:
-      "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-1.jpg",
   },
 
   // --- HONDA ---
@@ -143,7 +143,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "149cc",
     image:
-      "https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 12,
@@ -156,7 +156,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "149cc",
     image:
-      "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 13,
@@ -169,7 +169,7 @@ const products = [
     transmission: "5 Speed",
     capacity: "184cc",
     image:
-      "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 14,
@@ -182,7 +182,7 @@ const products = [
     transmission: "5 Speed",
     capacity: "348cc",
     image:
-      "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 15,
@@ -195,7 +195,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "286cc",
     image:
-      "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 16,
@@ -208,7 +208,7 @@ const products = [
     transmission: "DCT/6 Speed",
     capacity: "1084cc",
     image:
-      "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 17,
@@ -221,7 +221,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "649cc",
     image:
-      "https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 18,
@@ -234,7 +234,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "998cc",
     image:
-      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 19,
@@ -247,7 +247,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "471cc",
     image:
-      "https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 20,
@@ -260,7 +260,7 @@ const products = [
     transmission: "DCT 7 Speed",
     capacity: "1833cc",
     image:
-      "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
 
   // --- KAWASAKI ---
@@ -275,7 +275,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "125cc",
     image:
-      "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-1.jpg",
   },
   {
     id: 22,
@@ -288,7 +288,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "249cc",
     image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 23,
@@ -301,7 +301,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "399cc",
     image:
-      "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 24,
@@ -314,7 +314,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "399cc",
     image:
-      "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-1.jpg",
   },
   {
     id: 25,
@@ -327,7 +327,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "636cc",
     image:
-      "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 26,
@@ -340,7 +340,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "948cc",
     image:
-      "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 27,
@@ -353,7 +353,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "649cc",
     image:
-      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 28,
@@ -366,7 +366,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "649cc",
     image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 29,
@@ -379,7 +379,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "998cc",
     image:
-      "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-1.jpg",
   },
   {
     id: 30,
@@ -392,7 +392,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "998cc Supercharged",
     image:
-      "https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
 
   // --- SUZUKI ---
@@ -407,7 +407,7 @@ const products = [
     transmission: "5 Speed",
     capacity: "155cc",
     image:
-      "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-1.jpg",
   },
   {
     id: 32,
@@ -420,7 +420,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "147cc",
     image:
-      "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 33,
@@ -433,7 +433,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "249cc",
     image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 34,
@@ -446,7 +446,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "249cc",
     image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 35,
@@ -459,7 +459,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "749cc",
     image:
-      "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 36,
@@ -472,7 +472,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "645cc",
     image:
-      "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 37,
@@ -485,7 +485,7 @@ const products = [
     transmission: "CVT",
     capacity: "124cc",
     image:
-      "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-1.jpg",
   },
   {
     id: 38,
@@ -498,7 +498,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "1340cc",
     image:
-      "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 39,
@@ -511,7 +511,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "999cc",
     image:
-      "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 40,
@@ -524,7 +524,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "999cc",
     image:
-      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
 
   // --- KTM ---
@@ -539,7 +539,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "125cc",
     image:
-      "https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 42,
@@ -552,7 +552,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "200cc",
     image:
-      "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-1.jpg",
   },
   {
     id: 43,
@@ -565,7 +565,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "373cc",
     image:
-      "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 44,
@@ -578,7 +578,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "373cc",
     image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 45,
@@ -591,7 +591,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "199cc",
     image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 46,
@@ -604,7 +604,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "799cc",
     image:
-      "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 47,
@@ -617,7 +617,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "1301cc",
     image:
-      "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 48,
@@ -630,7 +630,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "1301cc",
     image:
-      "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 49,
@@ -643,7 +643,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "373cc",
     image:
-      "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-1.jpg",
   },
   {
     id: 50,
@@ -656,7 +656,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "1301cc",
     image:
-      "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-1.jpg",
   },
 
   // --- BMW ---
@@ -671,7 +671,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "313cc",
     image:
-      "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 52,
@@ -684,7 +684,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "999cc",
     image:
-      "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 53,
@@ -697,7 +697,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "1254cc",
     image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 54,
@@ -710,7 +710,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "999cc",
     image:
-      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 55,
@@ -723,7 +723,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "1170cc",
     image:
-      "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 56,
@@ -736,7 +736,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "853cc",
     image:
-      "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 57,
@@ -749,7 +749,7 @@ const products = [
     transmission: "CVT",
     capacity: "350cc",
     image:
-      "https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 58,
@@ -762,7 +762,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "1802cc",
     image:
-      "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 59,
@@ -775,7 +775,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "999cc",
     image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 60,
@@ -788,7 +788,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "999cc",
     image:
-      "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-1.jpg",
   },
 
   // --- DUCATI ---
@@ -803,7 +803,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "1103cc",
     image:
-      "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 62,
@@ -816,7 +816,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "937cc",
     image:
-      "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-1.jpg",
   },
   {
     id: 63,
@@ -829,7 +829,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "1158cc",
     image:
-      "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 64,
@@ -842,7 +842,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "1158cc",
     image:
-      "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 65,
@@ -855,7 +855,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "937cc",
     image:
-      "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 66,
@@ -868,7 +868,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "803cc",
     image:
-      "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 67,
@@ -881,7 +881,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "1103cc",
     image:
-      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 68,
@@ -894,7 +894,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "937cc",
     image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 69,
@@ -907,7 +907,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "937cc",
     image:
-      "https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 70,
@@ -920,7 +920,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "955cc",
     image:
-      "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-1.jpg",
   },
 
   // --- ROYAL ENFIELD ---
@@ -935,7 +935,7 @@ const products = [
     transmission: "5 Speed",
     capacity: "349cc",
     image:
-      "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 72,
@@ -948,7 +948,7 @@ const products = [
     transmission: "5 Speed",
     capacity: "349cc",
     image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 73,
@@ -961,7 +961,7 @@ const products = [
     transmission: "5 Speed",
     capacity: "349cc",
     image:
-      "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 74,
@@ -974,7 +974,7 @@ const products = [
     transmission: "5 Speed",
     capacity: "411cc",
     image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 75,
@@ -987,7 +987,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "648cc",
     image:
-      "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 76,
@@ -1000,7 +1000,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "648cc",
     image:
-      "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 77,
@@ -1013,7 +1013,7 @@ const products = [
     transmission: "5 Speed",
     capacity: "411cc",
     image:
-      "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-1.jpg",
   },
   {
     id: 78,
@@ -1026,7 +1026,7 @@ const products = [
     transmission: "5 Speed",
     capacity: "349cc",
     image:
-      "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 79,
@@ -1039,7 +1039,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "648cc",
     image:
-      "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 80,
@@ -1052,7 +1052,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "452cc",
     image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
 
   // --- BAJAJ ---
@@ -1067,7 +1067,7 @@ const products = [
     transmission: "5 Speed",
     capacity: "249cc",
     image:
-      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 82,
@@ -1080,7 +1080,7 @@ const products = [
     transmission: "5 Speed",
     capacity: "160cc",
     image:
-      "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 83,
@@ -1093,7 +1093,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "373cc",
     image:
-      "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 84,
@@ -1106,7 +1106,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "199cc",
     image:
-      "https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 85,
@@ -1119,7 +1119,7 @@ const products = [
     transmission: "5 Speed",
     capacity: "220cc",
     image:
-      "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 86,
@@ -1132,7 +1132,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "199cc",
     image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 87,
@@ -1145,7 +1145,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "248cc",
     image:
-      "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 88,
@@ -1158,7 +1158,7 @@ const products = [
     transmission: "5 Speed",
     capacity: "149cc",
     image:
-      "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-1.jpg",
   },
   {
     id: 89,
@@ -1171,7 +1171,7 @@ const products = [
     transmission: "5 Speed",
     capacity: "124cc",
     image:
-      "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 90,
@@ -1184,7 +1184,7 @@ const products = [
     transmission: "5 Speed",
     capacity: "249cc",
     image:
-      "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
 
   // --- PREMIUMS & ELECTRICS ---
@@ -1199,7 +1199,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "659cc",
     image:
-      "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-1.jpg",
   },
   {
     id: 92,
@@ -1212,7 +1212,7 @@ const products = [
     transmission: "Direct Drive",
     capacity: "120kW",
     image:
-      "https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 93,
@@ -1225,7 +1225,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "765cc",
     image:
-      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 94,
@@ -1238,7 +1238,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "888cc",
     image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 95,
@@ -1251,7 +1251,7 @@ const products = [
     transmission: "Direct Drive",
     capacity: "110kW",
     image:
-      "https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 96,
@@ -1264,7 +1264,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "1868cc",
     image:
-      "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
   {
     id: 97,
@@ -1277,7 +1277,7 @@ const products = [
     transmission: "Clutchless",
     capacity: "75kW",
     image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-5.jpg",
   },
   {
     id: 98,
@@ -1290,7 +1290,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "798cc",
     image:
-      "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-6.jpg",
   },
   {
     id: 99,
@@ -1303,7 +1303,7 @@ const products = [
     transmission: "6 Speed",
     capacity: "1133cc",
     image:
-      "https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-1.jpg",
   },
   {
     id: 100,
@@ -1316,7 +1316,7 @@ const products = [
     transmission: "Direct Drive",
     capacity: "100kW",
     image:
-      "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&q=80&w=800",
+      "./assets/images/car-3.jpg",
   },
 ];
 
