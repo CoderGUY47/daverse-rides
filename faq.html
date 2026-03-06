@@ -1,222 +1,939 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FAQs | Daverse Rides</title>
+    <title>Faq | Daverse Rides</title>
     <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+    <!-- Fonts: Use similar fonts to Tesery (Inter/Plus Jakarta Sans/Montserrat) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Sticky Chat Assistant -->
-    <div class="fixed bottom-6 right-6 z-[100] flex flex-col items-end gap-3 group/chat">
-        <!-- Tooltip -->
-        <div class="bg-white px-4 py-2 rounded-xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover/chat:opacity-100 group-hover/chat:visible transition-all duration-300 translate-y-2 group-hover/chat:translate-y-0">
-            <p class="text-[12px] font-bold text-black whitespace-nowrap">How can we help you?</p>
-        </div>
-        <!-- Button -->
-        <button class="w-14 h-14 bg-teseryBlue text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform relative overflow-hidden">
-            <i data-lucide="message-square" class="w-6 h-6"></i>
-            <span class="absolute top-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></span>
-        </button>
-    </div>
-    <!-- Cart Drawer Setup -->
-    <div id="cart-drawer" class="fixed inset-0 z-[100] invisible pointer-events-none transition-all duration-300">
-        <div id="cart-overlay" class="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300"></div>
-        <div id="cart-content"
-            class="absolute right-0 top-0 h-full w-[400px] max-w-full bg-white shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
-            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
-                <h3 class="font-bold text-lg font-heading">Shopping Bag</h3>
-                <button id="close-cart" class="text-gray-400 hover:text-black"><i data-lucide="x"
-                        class="w-5 h-5"></i></button>
-            </div>
-            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
-            <div class="p-6 border-t border-gray-100 bg-teseryBg">
-                <div class="flex justify-between items-center mb-6">
-                    <span class="font-bold text-sm text-textLight uppercase tracking-wide">Subtotal</span>
-                    <span id="cart-total" class="font-bold text-xl text-teseryBlue">$0</span>
-                </div>
-                <button
-                    class="w-full bg-black text-white font-bold py-3 text-sm uppercase tracking-widest hover:bg-teseryBlue transition-colors">Checkout</button>
-            </div>
-        </div>
-    </div>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
 
-    <!-- Mobile Menu -->
-    <div id="mobile-menu"
-        class="fixed inset-0 z-[110] bg-white translate-x-full transition-transform duration-500 invisible">
-        <div class="flex flex-col p-8 gap-6 text-lg font-bold">
-            <button class="self-end mb-4"><i data-lucide="x" class="w-6 h-6"></i></button>
-            <a href="explore.html" class="hover:text-teseryBlue border-b pb-4">Products</a>
-            <a href="explore.html" class="hover:text-teseryBlue border-b pb-4">Brands</a>
-            <a href="explore.html" class="hover:text-teseryBlue border-b pb-4">For Riders</a>
-            <a href="procedures.html" class="hover:text-teseryBlue border-b pb-4">Guides</a>
-            <a href="contact.html" class="hover:text-teseryBlue border-b pb-4">Support</a>
-        </div>
-    </div>
-<script type="module" src="./js/script.js"></script>
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            new Swiper('.announcement-slider', {
-                loop: true,
-                speed: 800,
-                autoplay: {
-                    delay: 4000,
-                    disableOnInteraction: false,
-                },
-                navigation: {
-                    nextEl: '.ann-next',
-                    prevEl: '.ann-prev',
-                },
-            });
-
-            // 3D Carousel Implementation (Faithful to Original Snippet with Infinite Loop)
-            (function() {
-                "use strict";
-
-                var carousel = document.getElementsByClassName('carousel-3d')[0],
-                    slider = carousel.getElementsByClassName('carousel-3d__slider')[0],
-                    items = carousel.getElementsByClassName('carousel-3d__slider__item'),
-                    prevBtn = carousel.getElementsByClassName('carousel-3d__prev')[0],
-                    nextBtn = carousel.getElementsByClassName('carousel-3d__next')[0];
-
-                var width, height, originalCount,
-                    currIndex = 1,
-                    isTransitioning = false,
-                    interval, intervalTime = 4000;
-
-                function init() {
-                    // Pre-cloning to create infinite loop
-                    originalCount = items.length;
-                    var originalItems = Array.from(items);
-                    
-                    // Clone items at the end
-                    originalItems.forEach(item => {
-                        let clone = item.cloneNode(true);
-                        slider.appendChild(clone);
-                    });
-                    
-                    // Clone items at the beginning
-                    originalItems.slice().reverse().forEach(item => {
-                        let clone = item.cloneNode(true);
-                        slider.insertBefore(clone, slider.firstChild);
-                    });
-
-                    // Set starting index to the first real item (offset by cloning)
-                    currIndex = originalCount + 1;
-                    
-                    resize();
-                    move(currIndex, false); // No animation on start
-                    bindEvents();
-                    timer();
-                    
-                    // Re-initialize Lucide for clones
-                    if (typeof lucide !== 'undefined') lucide.createIcons();
-                }
-
-                function resize() {
-                    width = Math.max(window.innerWidth * .28, 280);
-                    if (window.innerWidth < 768) width = window.innerWidth * 0.9;
-                    if (window.innerWidth >= 1280) width = 400;
-                    
-                    height = 430;
-                    slider.style.width = (width * items.length) + "px";
-
-                    for (var i = 0; i < items.length; i++) {
-                        items[i].style.width = (width - 30) + "px";
-                        items[i].style.height = height + "px";
-                    }
-                    move(currIndex, false);
-                }
-
-                function move(index, animate = true) {
-                    if (isTransitioning && animate) return;
-                    
-                    if (animate) {
-                        slider.style.transition = "transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)";
-                        isTransitioning = true;
-                    } else {
-                        slider.style.transition = "none";
-                    }
-
-                    currIndex = index;
-
-                    // Apply 3D styling to all items (Original + Clones)
-                    for (var i = 0; i < items.length; i++) {
-                        let item = items[i],
-                            box = item.getElementsByClassName('item__3d-frame')[0];
-                        if (i == (index - 1)) {
-                            item.classList.add('carousel-3d__slider__item--active');
-                            box.style.transform = "perspective(1200px) translate3d(0, 0, 40px)";
-                            item.style.opacity = "1";
-                            item.style.zIndex = "10";
-                        } else {
-                            item.classList.remove('carousel-3d__slider__item--active');
-                            var rot = (i < (index - 1) ? 35 : -35);
-                            box.style.transform = "perspective(1200px) rotateY(" + rot + "deg) translate3d(0, 0, -50px)";
-                            item.style.opacity = "0.7";
-                            item.style.zIndex = "5";
-                        }
-                    }
-
-                    var viewportWidth = carousel.querySelector('.carousel-3d__body').offsetWidth;
-                    var translate = (index - 1) * -width + (viewportWidth / 2) - (width / 2);
-                    slider.style.transform = "translate3d(" + translate + "px, 0, 0)";
-
-                    if (animate) {
-                        setTimeout(() => {
-                            checkInfiniteLoop();
-                            isTransitioning = false;
-                        }, 800);
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        teseryBlue: '#0055ff', /* For badges and links */
+                        teseryOrange: '#ff6600', /* For hero button */
+                        teseryBg: '#f9f9f9',
+                        teseryGray: '#f4f4f4',
+                        textMain: '#111111',
+                        textLight: '#666666'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif']
                     }
                 }
-
-                function checkInfiniteLoop() {
-                    slider.style.transition = "none";
-                    if (currIndex <= originalCount) {
-                        move(currIndex + originalCount, false);
-                    } else if (currIndex > originalCount * 2) {
-                        move(currIndex - originalCount, false);
-                    }
-                    // Force reflow
-                    slider.offsetHeight;
-                }
-
-                function timer() {
-                    clearInterval(interval);
-                    interval = setInterval(() => {
-                        move(currIndex + 1);
-                    }, intervalTime);
-                }
-
-                function prev() {
-                    move(currIndex - 1);
-                    timer();
-                }
-
-                function next() {
-                    move(currIndex + 1);
-                    timer();
-                }
-
-                function bindEvents() {
-                    window.addEventListener('resize', resize);
-                    prevBtn.addEventListener('click', prev);
-                    nextBtn.addEventListener('click', next);
-                }
-
-                init();
-            })();
-
-            // Ensure icons are initialized
-            if (typeof lucide !== 'undefined') {
-                lucide.createIcons();
             }
-        });
+        }
     </script>
 
+    <style type="text/tailwindcss">
+        @layer components {
+            .nav-link {
+                @apply text-sm font-medium text-textMain hover:text-teseryBlue transition-colors;
+            }
+            .tesery-btn {
+                @apply bg-primary text-white text-[13px] font-bold uppercase px-8 py-3 tracking-wider hover:bg-gray-800 transition-colors;
+            }
+            .product-card {
+                @apply bg-white flex flex-col;
+            }
+            .product-img-wrapper {
+                @apply relative bg-teseryGray aspect-square flex items-center justify-center overflow-hidden mb-4;
+            }
+            .discount-badge {
+                @apply absolute top-3 left-3 bg-teseryBlue text-white text-[10px] font-bold px-2 py-0.5 rounded-full;
+            }
+            .grid-container {
+                @apply max-w-[1440px] mx-auto px-6 lg:px-12;
+            }
+            /* Premium Splash Zoom Effect */
+            .ken-burns {
+                animation: kenburns 20s ease-in-out infinite alternate;
+            }
+            @keyframes kenburns {
+                0% { transform: scale(1); }
+                100% { transform: scale(1.1); }
+            }
+        }
+    </style>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <style>
+        :root {
+            --crsl-bg: transparent;
+            --box-bg: #ffffff;
+            --box-shadow: rgba(0, 0, 0, 0.04);
+            --box-shadow-border: rgba(0, 0, 0, 0.02);
+            --box-border: #f8f9fa;
+        }
 
+        .carousel-3d {
+            position: relative;
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding-top: 20px;
+        }
+
+        .carousel-3d__body {
+            width: 100%;
+            padding: 20px 0 80px 0;
+            overflow: hidden;
+        }
+
+        .carousel-3d__prev,
+        .carousel-3d__next {
+            position: absolute;
+            bottom: 0%;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            color: #1a1a1a;
+            border: 1px solid #f1f1f1;
+        }
+
+        .carousel-3d__prev:hover,
+        .carousel-3d__next:hover {
+            background: #000;
+            color: white;
+            transform: translateY(-3px);
+            border-color: #000;
+        }
+
+        .carousel-3d__prev { left: 35%; }
+        .carousel-3d__next { right: 35%; }
+
+        @media (min-width: 1024px) {
+            .carousel-3d__prev { left: 45%; }
+            .carousel-3d__next { right: 45%; }
+        }
+
+        .carousel-3d__slider {
+            position: relative;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+        }
+
+        .carousel-3d__slider__item {
+            position: relative;
+            display: block;
+            flex-shrink: 0;
+            margin-left: 15px;
+            margin-right: 15px;
+        }
+
+        .item__3d-frame {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .item__3d-frame:after {
+            content: '';
+            position: absolute;
+            bottom: -5%;
+            left: 10%;
+            width: 80%;
+            height: 20px;
+            background: rgba(0,0,0,0.06);
+            filter: blur(10px);
+            transform: rotateX(90deg) translate3d(0px, -10px, 0px);
+            border-radius: 50%;
+        }
+
+        .item__3d-frame__box {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            background: var(--box-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            /* Multi-layered shadow for premium depth on white backgrounds */
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.303), 
+                        0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f1f1f1;
+        }
+
+        .item__3d-frame__box--front { z-index: 2; }
+
+        .item__3d-frame__box--right,
+        .item__3d-frame__box--left {
+            top: 0;
+            width: 30px;
+            backface-visibility: hidden;
+            background: #fafafa;
+        }
+
+        .item__3d-frame__box--left {
+            left: 0;
+            transform: translate3d(0, 0, -30px) rotateY(-90deg);
+            transform-origin: 0%;
+        }
+
+        .item__3d-frame__box--right {
+            right: 0;
+            transform: translate3d(0, 0, -30px) rotateY(90deg);
+            transform-origin: 100%;
+        }
+    </style>
+</head>
+<body class="bg-white text-textMain font-sans overflow-x-hidden">
+<!-- Top Announcement Bar (Swiper Slider) -->
+    <div class="bg-black text-white py-2 relative overflow-hidden group/topbar h-[36px]">
+        <div class="swiper announcement-slider h-full">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide flex items-center justify-center gap-2 text-[10.5px] font-black uppercase tracking-[0.2em] px-12">
+                    <span class="text-teseryBlue">🎉</span>
+                    <span>Welcome 2026! Your Ride, Our Shared Masterpiece.</span>
+                    <span class="text-teseryBlue">🎉</span>
+                </div>
+                <!-- Slide 2 -->
+                <div class="swiper-slide flex items-center justify-center gap-2 text-[10.5px] font-black uppercase tracking-[0.2em] px-12">
+                    <span class="text-teseryBlue">⚡</span>
+                    <span>Flash Sale: 15% OFF All 2024 Models! Use Code: <span class="text-teseryBlue">RIDE26</span></span>
+                    <span class="text-teseryBlue">⚡</span>
+                </div>
+                <!-- Slide 3 -->
+                <div class="swiper-slide flex items-center justify-center gap-2 text-[10.5px] font-black uppercase tracking-[0.2em] px-12">
+                    <span class="text-teseryBlue">🛡️</span>
+                    <span>Join the elite: Premium Fleet Membership now open.</span>
+                    <span class="text-teseryBlue">🛡️</span>
+                </div>
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <button class="ann-prev absolute left-4 top-1/2 -translate-y-1/2 z-10 opacity-0 group-hover/topbar:opacity-50 hover:!opacity-100 transition-all duration-300">
+                <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+            </button>
+            <button class="ann-next absolute right-4 top-1/2 -translate-y-1/2 z-10 opacity-0 group-hover/topbar:opacity-50 hover:!opacity-100 transition-all duration-300">
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-100 py-4 sticky top-0 z-50">
+        <div class="grid-container flex items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-2">
+                <span class="text-2xl font-black font-heading tracking-tighter uppercase">Daverse<span
+                        class="text-teseryBlue">Rides</span></span>
+            </a>
+
+            <!-- Navigation with Mega Menu -->
+            <nav class="hidden lg:flex items-center gap-8 h-full">
+                <!-- Products Mega Menu Trigger -->
+                <div class="group h-full flex items-center">
+                    <a href="explore.html" class="nav-link flex items-center gap-1 group-hover:text-teseryBlue">Products
+                        <i data-lucide="chevron-down"
+                            class="w-3 h-3 opacity-50 group-hover:rotate-180 transition-transform"></i></a>
+
+                    <!-- Mega Menu (Screen 1 & 2 Style) -->
+                    <div
+                        class="absolute left-0 top-full w-full bg-white shadow-xl invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-300 border-t border-gray-100 p-0 overflow-hidden z-[60]">
+                        <div class="grid-container py-8 flex">
+                            <!-- Sidebar (Screen 1 Style) -->
+                            <div class="w-1/4 border-r border-gray-100 pr-8">
+                                <ul class="space-y-1">
+                                    <li><a href="#"
+                                            class="flex items-center justify-between p-3 rounded-lg bg-gray-50 text-teseryBlue font-bold text-sm"><span
+                                                class="flex items-center gap-3"><i data-lucide="bike"
+                                                    class="w-4 h-4"></i> Select by Model</span> <i
+                                                data-lucide="chevron-right" class="w-4 h-4"></i></a></li>
+                                    <ul class="space-y-1" id="mega-menu-sidebar">
+                                        <li><a href="#" data-nav-item="models"
+                                                class="flex items-center justify-between p-3 rounded-lg bg-gray-50 text-teseryBlue font-bold text-sm transition-all hover:scale-[1.02] cursor-pointer"><span
+                                                    class="flex items-center gap-3"><i data-lucide="bike"
+                                                        class="w-4 h-4"></i> Select by Model</span> <i
+                                                    data-lucide="chevron-right" class="w-4 h-4"></i></a></li>
+                                        <li><a href="#" data-nav-item="accessories"
+                                                class="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 text-sm transition-all text-gray-600 font-bold hover:scale-[1.02] cursor-pointer"><span
+                                                    class="flex items-center gap-3"><i data-lucide="component"
+                                                        class="w-4 h-4 text-gray-400"></i> Accessories</span> <i
+                                                    data-lucide="chevron-right" class="w-4 h-4 opacity-0"></i></a></li>
+                                        <li><a href="#" data-nav-item="mods"
+                                                class="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 text-sm transition-all text-gray-600 font-bold hover:scale-[1.02] cursor-pointer"><span
+                                                    class="flex items-center gap-3"><i data-lucide="wrench"
+                                                        class="w-4 h-4 text-gray-400"></i> Mods</span> <i
+                                                    data-lucide="chevron-right" class="w-4 h-4 opacity-0"></i></a></li>
+                                        <li><a href="#" data-nav-item="parts"
+                                                class="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 text-sm transition-all text-gray-600 font-bold hover:scale-[1.02] cursor-pointer"><span
+                                                    class="flex items-center gap-3"><i data-lucide="cog"
+                                                        class="w-4 h-4 text-gray-400"></i> Parts</span> <i
+                                                    data-lucide="chevron-right" class="w-4 h-4 opacity-0"></i></a></li>
+                                        <li><a href="#" data-nav-item="care"
+                                                class="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 text-sm transition-all text-gray-600 font-bold hover:scale-[1.02] cursor-pointer"><span
+                                                    class="flex items-center gap-3"><i data-lucide="shield"
+                                                        class="w-4 h-4 text-gray-400"></i> Care</span> <i
+                                                    data-lucide="chevron-right" class="w-4 h-4 opacity-0"></i></a></li>
+                                        <li><a href="#" data-nav-item="camping"
+                                                class="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 text-sm transition-all text-gray-600 font-bold hover:scale-[1.02] cursor-pointer"><span
+                                                    class="flex items-center gap-3"><i data-lucide="tent"
+                                                        class="w-4 h-4 text-gray-400"></i> Camping Gear</span> <i
+                                                    data-lucide="chevron-right" class="w-4 h-4 opacity-0"></i></a></li>
+                                        <li><a href="#" data-nav-item="featured"
+                                                class="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 text-sm transition-all text-gray-600 font-bold hover:scale-[1.02] cursor-pointer"><span
+                                                    class="flex items-center gap-3"><i data-lucide="star"
+                                                        class="w-4 h-4 text-gray-400"></i> Featured</span> <i
+                                                    data-lucide="chevron-right" class="w-4 h-4 opacity-0"></i></a></li>
+                                    </ul>
+                            </div>
+
+                            <!-- Content Panes (Screen 1 Columns) -->
+                            <div class="flex-1 pl-12">
+                                <!-- Select by Model Content (Default) -->
+                                <div id="pane-models" data-nav-content class="grid grid-cols-4 gap-8">
+                                    <div class="space-y-6">
+                                        <h4
+                                            class="font-black text-[13px] uppercase tracking-wider flex items-center gap-2">
+                                            R-Series <span
+                                                class="bg-teseryBlue text-white text-[9px] px-1.5 py-0.5 rounded leading-none">NEW</span>
+                                        </h4>
+                                        <ul class="space-y-3 text-[13px] text-[#666] font-medium">
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">New Arrivals
+                                                    <span
+                                                        class="bg-teseryBlue text-white text-[8px] px-1 rounded ml-1 uppercase">NEW</span></a>
+                                            </li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Best Sellers
+                                                    <span
+                                                        class="bg-red-500 text-white text-[8px] px-1 rounded ml-1 uppercase">HOT</span></a>
+                                            </li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a
+                                                    href="#">Performance</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a
+                                                    href="#">Aesthetics</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Carbon
+                                                    Fiber</a></li>
+                                        </ul>
+
+                                        <h4
+                                            class="font-black text-[13px] uppercase tracking-wider flex items-center gap-2">
+                                            FZ Series <span
+                                                class="bg-teseryBlue text-white text-[9px] px-1.5 py-0.5 rounded leading-none">NEW</span>
+                                        </h4>
+                                    </div>
+                                    <div class="space-y-6">
+                                        <h4 class="font-black text-[13px] uppercase tracking-wider">MT Series</h4>
+                                        <ul class="space-y-3 text-[13px] text-[#666] font-medium">
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Best
+                                                    Sellers</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">New
+                                                    Releases</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Exhaust
+                                                    Systems</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a
+                                                    href="#">Protection</a></li>
+                                        </ul>
+                                        <h4 class="font-black text-[13px] uppercase tracking-wider">XSR Series</h4>
+                                        <ul class="space-y-3 text-[13px] text-[#666] font-medium">
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Best
+                                                    Sellers</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Vintage
+                                                    Mods</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Seats</a>
+                                            </li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Lighting</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="space-y-6">
+                                        <h4 class="font-black text-[13px] uppercase tracking-wider">Adventure</h4>
+                                        <ul class="space-y-3 text-[13px] text-[#666] font-medium">
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Best
+                                                    Sellers</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">New
+                                                    Arrivals</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Luggage</a>
+                                            </li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Crash
+                                                    Guards</a></li>
+                                        </ul>
+                                        <h4 class="font-black text-[13px] uppercase tracking-wider">Cruisers</h4>
+                                        <ul class="space-y-3 text-[13px] text-[#666] font-medium">
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Best
+                                                    Sellers</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">New
+                                                    Releases</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a
+                                                    href="#">Ergonomics</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a
+                                                    href="#">Accessories</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="space-y-6">
+                                        <h4 class="font-black text-[13px] uppercase tracking-wider">Touring</h4>
+                                        <ul class="space-y-3 text-[13px] text-[#666] font-medium">
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Best
+                                                    Sellers</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">New
+                                                    Arrivals</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a
+                                                    href="#">Electronics</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a
+                                                    href="#">Windshields</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Touring
+                                                    Guide</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- Accessories Content -->
+                                <div id="pane-accessories" data-nav-content class="hidden grid-cols-4 gap-8">
+                                    <div class="space-y-6">
+                                        <h4 class="font-black text-[13px] uppercase tracking-wider">Exterior</h4>
+                                        <ul class="space-y-3 text-[13px] text-[#666] font-medium">
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Body
+                                                    Covers</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Tank
+                                                    Pads</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Decal
+                                                    Kits</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a
+                                                    href="#">Windshields</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="space-y-6">
+                                        <h4 class="font-black text-[13px] uppercase tracking-wider">Storage</h4>
+                                        <ul class="space-y-3 text-[13px] text-[#666] font-medium">
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Panniers</a>
+                                            </li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Tank
+                                                    Bags</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Tail
+                                                    Bags</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Top
+                                                    Cases</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="space-y-6">
+                                        <h4 class="font-black text-[13px] uppercase tracking-wider">Electronics</h4>
+                                        <ul class="space-y-3 text-[13px] text-[#666] font-medium">
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">GPS
+                                                    Mounts</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">USB
+                                                    Chargers</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Intercom
+                                                    Systems</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="space-y-6">
+                                        <h4 class="font-black text-[13px] uppercase tracking-wider">Comfort</h4>
+                                        <ul class="space-y-3 text-[13px] text-[#666] font-medium">
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Heated
+                                                    Grips</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Custom
+                                                    Seats</a></li>
+                                            <li class="hover:text-teseryBlue transition-colors"><a href="#">Foot
+                                                    Pegs</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- Mods Content (Screen 4 Layout style) -->
+                                <div id="pane-mods" data-nav-content class="hidden grid-cols-4 gap-4">
+                                    <div
+                                        class="group/mod relative bg-gray-50 aspect-square flex flex-col items-center justify-center p-4 border border-transparent hover:border-teseryBlue transition-all">
+                                        <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=150"
+                                            class="w-2/3 object-contain mb-2">
+                                        <span class="text-[10px] font-black uppercase">Yoke Steering</span>
+                                        <span class="text-teseryBlue font-bold text-[10px]">$269.00</span>
+                                    </div>
+                                    <div
+                                        class="group/mod relative bg-gray-50 aspect-square flex flex-col items-center justify-center p-4 border border-transparent hover:border-teseryBlue transition-all">
+                                        <img src="https://images.unsplash.com/photo-1510003051410-b960d7042a92?auto=format&fit=crop&w=150"
+                                            class="w-2/3 object-contain mb-2">
+                                        <span class="text-[10px] font-black uppercase">Custom Seats</span>
+                                        <span class="text-teseryBlue font-bold text-[10px]">$189.00</span>
+                                    </div>
+                                    <div
+                                        class="group/mod relative bg-gray-50 aspect-square flex flex-col items-center justify-center p-4 border border-transparent hover:border-teseryBlue transition-all">
+                                        <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf048?auto=format&fit=crop&w=150"
+                                            class="w-2/3 object-contain mb-2">
+                                        <span class="text-[10px] font-black uppercase">Performance Screens</span>
+                                        <span class="text-teseryBlue font-bold text-[10px]">$89.00</span>
+                                    </div>
+                                    <div
+                                        class="group/mod relative bg-gray-50 aspect-square flex flex-col items-center justify-center p-4 border border-transparent hover:border-teseryBlue transition-all">
+                                        <img src="https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&w=150"
+                                            class="w-2/3 object-contain mb-2">
+                                        <span class="text-[10px] font-black uppercase">Forged Wheels</span>
+                                        <span class="text-teseryBlue font-bold text-[10px]">$899.00</span>
+                                    </div>
+                                    <div
+                                        class="group/mod relative bg-gray-50 aspect-square flex flex-col items-center justify-center p-4 border border-transparent hover:border-teseryBlue transition-all">
+                                        <img src="https://images.unsplash.com/photo-1588943211342-08a917737f11?auto=format&fit=crop&w=150"
+                                            class="w-2/3 object-contain mb-2">
+                                        <span class="text-[10px] font-black uppercase">Exhaust Systems</span>
+                                        <span class="text-teseryBlue font-bold text-[10px]">$499.00</span>
+                                    </div>
+                                    <div
+                                        class="group/mod relative bg-gray-50 aspect-square flex flex-col items-center justify-center p-4 border border-transparent hover:border-teseryBlue transition-all">
+                                        <img src="https://images.unsplash.com/photo-1558980394-4c7c9299fe96?auto=format&fit=crop&w=150"
+                                            class="w-2/3 object-contain mb-2">
+                                        <span class="text-[10px] font-black uppercase">Engine Guards</span>
+                                        <span class="text-teseryBlue font-bold text-[10px]">$159.00</span>
+                                    </div>
+                                    <div
+                                        class="group/mod relative bg-gray-50 aspect-square flex flex-col items-center justify-center p-4 border border-transparent hover:border-teseryBlue transition-all">
+                                        <img src="https://images.unsplash.com/photo-1614165933834-119ec79867b7?auto=format&fit=crop&w=150"
+                                            class="w-2/3 object-contain mb-2">
+                                        <span class="text-[10px] font-black uppercase">LED Lighting Kits</span>
+                                        <span class="text-teseryBlue font-bold text-[10px]">$129.00</span>
+                                    </div>
+                                    <div
+                                        class="group/mod relative bg-gray-50 aspect-square flex flex-col items-center justify-center p-4 border border-transparent hover:border-teseryBlue transition-all">
+                                        <img src="https://images.unsplash.com/photo-1558981403-c5f91cbcf523?auto=format&fit=crop&w=150"
+                                            class="w-2/3 object-contain mb-2">
+                                        <span class="text-[10px] font-black uppercase">Quick Shifters</span>
+                                        <span class="text-teseryBlue font-bold text-[10px]">$349.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Brands Mega Menu Trigger (Screen 2 Style) -->
+                <div class="group h-full flex items-center">
+                    <a href="explore.html?filter=brand"
+                        class="nav-link flex items-center gap-1 group-hover:text-teseryBlue">Brands <i
+                            data-lucide="chevron-down"
+                            class="w-3 h-3 opacity-50 group-hover:rotate-180 transition-transform"></i></a>
+
+                    <!-- Horizontal Grid Mega Menu (Screen 2 Style) -->
+                    <div
+                        class="absolute left-0 top-full w-full bg-white shadow-2xl invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-500 border-t border-gray-100 pb-12 z-[60]">
+                        <div class="grid-container flex h-[350px] gap-6 px-12 pt-12">
+                            <!-- Yamaha -->
+                            <a href="explore.html?brand=yamaha" class="group/brand relative flex-1 hover:flex-[1.8] transition-all duration-700 ease-in-out overflow-hidden rounded-xl bg-teseryGray cursor-pointer border border-transparent hover:border-teseryBlue shadow-sm hover:shadow-2xl">
+                                <img src="https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&q=80&w=800"
+                                    class="absolute inset-0 w-full h-full object-cover group-hover/brand:scale-110 transition-transform duration-1000 grayscale-[40%] group-hover/brand:grayscale-0">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                                <div class="absolute bottom-6 left-6 text-white transform group-hover/brand:translate-x-2 transition-transform duration-500">
+                                    <p class="text-[10px] font-black uppercase tracking-[0.3em] text-teseryBlue mb-1">Series 2026</p>
+                                    <h4 class="text-xl font-black uppercase tracking-tight font-heading">Yamaha Performance</h4>
+                                </div>
+                            </a>
+
+                            <!-- Honda -->
+                            <a href="explore.html?brand=honda" class="group/brand relative flex-1 hover:flex-[1.8] transition-all duration-700 ease-in-out overflow-hidden rounded-xl bg-teseryGray cursor-pointer border border-transparent hover:border-teseryBlue shadow-sm hover:shadow-2xl">
+                                <img src="https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=800"
+                                    class="absolute inset-0 w-full h-full object-cover group-hover/brand:scale-110 transition-transform duration-1000 grayscale-[40%] group-hover/brand:grayscale-0">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                                <span class="absolute top-4 right-4 bg-teseryBlue text-white text-[9px] px-2 py-0.5 rounded font-black tracking-widest z-10">NEW</span>
+                                <div class="absolute bottom-6 left-6 text-white transform group-hover/brand:translate-x-2 transition-transform duration-500">
+                                    <p class="text-[10px] font-black uppercase tracking-[0.3em] text-teseryBlue mb-1">Genuine Parts</p>
+                                    <h4 class="text-xl font-black uppercase tracking-tight font-heading">Honda Genuine</h4>
+                                </div>
+                            </a>
+
+                            <!-- Kawasaki -->
+                            <a href="explore.html?brand=kawasaki" class="group/brand relative flex-1 hover:flex-[1.8] transition-all duration-700 ease-in-out overflow-hidden rounded-xl bg-teseryGray cursor-pointer border border-transparent hover:border-teseryBlue shadow-sm hover:shadow-2xl">
+                                <img src="https://images.unsplash.com/photo-1558980394-4c7c9299fe96?auto=format&fit=crop&q=80&w=800"
+                                    class="absolute inset-0 w-full h-full object-cover group-hover/brand:scale-110 transition-transform duration-1000 grayscale-[40%] group-hover/brand:grayscale-0">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                                <div class="absolute bottom-6 left-6 text-white transform group-hover/brand:translate-x-2 transition-transform duration-500">
+                                    <p class="text-[10px] font-black uppercase tracking-[0.3em] text-teseryBlue mb-1">Factory Mods</p>
+                                    <h4 class="text-xl font-black uppercase tracking-tight font-heading">Kawasaki Parts</h4>
+                                </div>
+                            </a>
+
+                            <!-- Suzuki -->
+                            <a href="explore.html?brand=suzuki" class="group/brand relative flex-1 hover:flex-[1.8] transition-all duration-700 ease-in-out overflow-hidden rounded-xl bg-teseryGray cursor-pointer border border-transparent hover:border-teseryBlue shadow-sm hover:shadow-2xl">
+                                <img src="./assets/images/pexels-mvdheuvel-5027478.jpg"
+                                    class="absolute inset-0 w-full h-full object-cover group-hover/brand:scale-110 transition-transform duration-1000 grayscale-[40%] group-hover/brand:grayscale-0">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                                <div class="absolute bottom-6 left-6 text-white transform group-hover/brand:translate-x-2 transition-transform duration-500">
+                                    <p class="text-[10px] font-black uppercase tracking-[0.3em] text-teseryBlue mb-1">Track Ready</p>
+                                    <h4 class="text-xl font-black uppercase tracking-tight font-heading">Suzuki Racing</h4>
+                                </div>
+                            </a>
+
+                            <!-- BMW -->
+                            <a href="explore.html?brand=bmw" class="group/brand relative flex-1 hover:flex-[1.8] transition-all duration-700 ease-in-out overflow-hidden rounded-xl bg-teseryGray cursor-pointer border border-transparent hover:border-teseryBlue shadow-sm hover:shadow-2xl">
+                                <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&q=80&w=800"
+                                    class="absolute inset-0 w-full h-full object-cover group-hover/brand:scale-110 transition-transform duration-1000 grayscale-[40%] group-hover/brand:grayscale-0">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                                <div class="absolute bottom-6 left-6 text-white transform group-hover/brand:translate-x-2 transition-transform duration-500">
+                                    <p class="text-[10px] font-black uppercase tracking-[0.3em] text-teseryBlue mb-1">Premium Fleet</p>
+                                    <h4 class="text-xl font-black uppercase tracking-tight font-heading">BMW Motorrad</h4>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Performance Mega Menu Trigger -->
+                <div class="group h-full flex items-center">
+                    <a href="explore.html?filter=type" class="nav-link flex items-center gap-1 group-hover:text-teseryBlue">Performance
+                        <i data-lucide="chevron-down" class="w-3 h-3 opacity-50 group-hover:rotate-180 transition-transform"></i>
+                    </a>
+
+                    <!-- Vertical Accordion Mega Menu -->
+                    <div class="absolute left-0 top-full w-full bg-white shadow-2xl border-t border-gray-100 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-300 z-[60]">
+                        <div class="grid-container flex divide-x divide-gray-100 h-[500px]">
+                            <!-- Left Sidebar (Accordion Tabs) -->
+                            <div class="w-[240px] flex-shrink-0 py-6 overflow-y-auto bg-gray-50/50">
+                                <nav class="flex flex-col">
+                                    <a href="steering-wheel.html" class="flex items-center justify-between px-8 py-4 text-[13px] font-black uppercase tracking-tight text-teseryBlue bg-white border-l-4 border-teseryBlue transition-all">
+                                        Steering Wheel <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                                    </a>
+                                    <a href="dashboard-display.html" class="flex items-center justify-between px-8 py-4 text-[13px] font-bold uppercase tracking-tight text-textLight hover:bg-white hover:text-black transition-all">
+                                        Dashboard Display <i data-lucide="chevron-right" class="w-3 h-3 opacity-30"></i>
+                                    </a>
+                                    <a href="rear-entertainment.html" class="flex items-center justify-between px-8 py-4 text-[13px] font-bold uppercase tracking-tight text-textLight hover:bg-white hover:text-black transition-all">
+                                        Rear Entertainment <i data-lucide="chevron-right" class="w-3 h-3 opacity-30"></i>
+                                    </a>
+                                    <a href="forged-wheels.html" class="flex items-center justify-between px-8 py-4 text-[13px] font-bold uppercase tracking-tight text-textLight hover:bg-white hover:text-black transition-all">
+                                        Forged Wheels <i data-lucide="chevron-right" class="w-3 h-3 opacity-30"></i>
+                                    </a>
+                                    <a href="tail-lights.html" class="flex items-center justify-between px-8 py-4 text-[13px] font-bold uppercase tracking-tight text-textLight hover:bg-white hover:text-black transition-all">
+                                        Tail Lights <i data-lucide="chevron-right" class="w-3 h-3 opacity-30"></i>
+                                    </a>
+                                    <a href="spoiler.html" class="flex items-center justify-between px-8 py-4 text-[13px] font-bold uppercase tracking-tight text-textLight hover:bg-white hover:text-black transition-all">
+                                        Spoiler <i data-lucide="chevron-right" class="w-3 h-3 opacity-30"></i>
+                                    </a>
+                                    <a href="wheel-covers.html" class="flex items-center justify-between px-8 py-4 text-[13px] font-bold uppercase tracking-tight text-textLight hover:bg-white hover:text-black transition-all">
+                                        Wheel Covers <i data-lucide="chevron-right" class="w-3 h-3 opacity-30"></i>
+                                    </a>
+                                    <a href="mirror-covers.html" class="flex items-center justify-between px-8 py-4 text-[13px] font-bold uppercase tracking-tight text-textLight hover:bg-white hover:text-black transition-all">
+                                        Mirror Covers <i data-lucide="chevron-right" class="w-3 h-3 opacity-30"></i>
+                                    </a>
+                                    <a href="body-kits.html" class="flex items-center justify-between px-8 py-4 text-[13px] font-bold uppercase tracking-tight text-textLight hover:bg-white hover:text-black transition-all">
+                                        Body Kits <i data-lucide="chevron-right" class="w-3 h-3 opacity-30"></i>
+                                    </a>
+                                </nav>
+                            </div>
+
+                            <!-- Right Content (Product Grid) -->
+                            <div class="flex-1 p-10 overflow-y-auto">
+                                <div class="flex items-center justify-between mb-8">
+                                    <h4 class="text-xl font-black uppercase tracking-tight text-black">Steering Wheels</h4>
+                                    <a href="explore.html" class="text-[11px] font-black uppercase tracking-[0.2em] text-teseryBlue hover:underline decoration-2 underline-offset-4">View All Items</a>
+                                </div>
+                                
+                                <div class="grid grid-cols-4 gap-8">
+                                    <!-- Product 1 -->
+                                    <div class="group/pcard flex flex-col space-y-4">
+                                        <div class="relative aspect-square bg-gray-50 rounded-xl overflow-hidden p-6 flex items-center justify-center border border-gray-100 group-hover/pcard:border-teseryBlue transition-all">
+                                            <span class="absolute top-3 left-3 bg-red-600 text-white text-[9px] font-black uppercase px-2 py-0.5 rounded-sm z-10">HOT</span>
+                                            <img src="https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-contain group-hover/pcard:scale-110 transition-transform duration-700">
+                                        </div>
+                                        <div class="space-y-1">
+                                            <h5 class="text-[12px] font-black uppercase leading-tight tracking-tight text-black line-clamp-2">Model 3 / Y Yoke Steering Wheel</h5>
+                                            <div class="flex items-center gap-3">
+                                                <span class="text-[14px] font-black text-teseryBlue">$269.00</span>
+                                                <span class="text-[11px] font-bold text-gray-300 line-through">$409.00</span>
+                                            </div>
+                                        </div>
+                                        <button class="w-full border-2 border-black text-[10px] font-black uppercase py-4 rounded-xl hover:bg-black hover:text-white transition-all shadow-sm">Add to Cart</button>
+                                    </div>
+
+                                    <!-- Product 2 -->
+                                    <div class="group/pcard flex flex-col space-y-4">
+                                        <div class="relative aspect-square bg-gray-50 rounded-xl overflow-hidden p-6 flex items-center justify-center border border-gray-100 group-hover/pcard:border-teseryBlue transition-all">
+                                            <img src="https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-contain group-hover/pcard:scale-110 transition-transform duration-700">
+                                        </div>
+                                        <div class="space-y-1">
+                                            <h5 class="text-[12px] font-black uppercase leading-tight tracking-tight text-black line-clamp-2">Model 3 Highland Yoke Steering Wheel</h5>
+                                            <div class="flex items-center gap-3">
+                                                <span class="text-[14px] font-black text-teseryBlue">$289.00</span>
+                                                <span class="text-[11px] font-bold text-gray-300 line-through">$409.00</span>
+                                            </div>
+                                        </div>
+                                        <button class="w-full border-2 border-black text-[10px] font-black uppercase py-4 rounded-xl hover:bg-black hover:text-white transition-all shadow-sm">Add to Cart</button>
+                                    </div>
+
+                                    <!-- Product 3 -->
+                                    <div class="group/pcard flex flex-col space-y-4">
+                                        <div class="relative aspect-square bg-gray-50 rounded-xl overflow-hidden p-6 flex items-center justify-center border border-gray-100 group-hover/pcard:border-teseryBlue transition-all">
+                                            <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-contain group-hover/pcard:scale-110 transition-transform duration-700">
+                                        </div>
+                                        <div class="space-y-1">
+                                            <h5 class="text-[12px] font-black uppercase leading-tight tracking-tight text-black line-clamp-2">Model 3 Highland & Model Y Juniper Yoke Plaid</h5>
+                                            <div class="flex items-center gap-3">
+                                                <span class="text-[14px] font-black text-teseryBlue">$309.00</span>
+                                                <span class="text-[11px] font-bold text-gray-300 line-through">$499.00</span>
+                                            </div>
+                                        </div>
+                                        <button class="w-full border-2 border-black text-[10px] font-black uppercase py-4 rounded-xl hover:bg-black hover:text-white transition-all shadow-sm">Add to Cart</button>
+                                    </div>
+
+                                    <!-- Product 4 -->
+                                    <div class="group/pcard flex flex-col space-y-4">
+                                        <div class="relative aspect-square bg-gray-50 rounded-xl overflow-hidden p-6 flex items-center justify-center border border-gray-100 group-hover/pcard:border-teseryBlue transition-all">
+                                            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-contain group-hover/pcard:scale-110 transition-transform duration-700">
+                                        </div>
+                                        <div class="space-y-1">
+                                            <h5 class="text-[12px] font-black uppercase leading-tight tracking-tight text-black line-clamp-2">Model 3 / Y Sport Steering Wheel</h5>
+                                            <div class="flex items-center gap-3">
+                                                <span class="text-[14px] font-black text-teseryBlue">$399.00</span>
+                                                <span class="text-[11px] font-bold text-gray-300 line-through">$699.00</span>
+                                            </div>
+                                        </div>
+                                        <button class="w-full border-2 border-black text-[10px] font-black uppercase py-4 rounded-xl hover:bg-black hover:text-white transition-all shadow-sm">Add to Cart</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="procedures.html" class="nav-link">Guides</a>
+                <!-- Support Mega Menu Trigger (Screen 5 Content) -->
+                <div class="group h-full flex items-center">
+                    <a href="contact.html" class="nav-link flex items-center gap-1 group-hover:text-teseryBlue">Support
+                        <i data-lucide="chevron-down"
+                            class="w-3 h-3 opacity-50 group-hover:rotate-180 transition-transform"></i></a>
+
+                    <!-- Support Mega Menu -->
+                    <div
+                        class="absolute right-0 top-full w-full bg-white shadow-xl invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-300 border-t border-gray-100 py-10 z-[60]">
+                        <div class="grid-container grid grid-cols-4 gap-12">
+                            <div class="space-y-6">
+                                <h5 class="font-black text-[13px] uppercase tracking-wider text-black">Help Center</h5>
+                                <ul class="space-y-3 text-[13px] font-medium text-textLight">
+                                    <li><a href="installation-guide.html" class="hover:text-teseryBlue transition-colors">Installation
+                                            Guide</a></li>
+                                    <li><a href="software-upgrade.html" class="hover:text-teseryBlue transition-colors">Software Upgrade
+                                            Download</a></li>
+                                    <li><a href="faq.html" class="hover:text-teseryBlue transition-colors">FAQs</a></li>
+                                </ul>
+                            </div>
+                            <div class="space-y-6">
+                                <h5 class="font-black text-[13px] uppercase tracking-wider text-black">Order Support
+                                </h5>
+                                <ul class="space-y-3 text-[13px] font-medium text-textLight">
+                                    <li><a href="discount-faq.html" class="hover:text-teseryBlue transition-colors">Discount Code
+                                            FAQ</a></li>
+                                    <li><a href="gift-cards.html" class="hover:text-teseryBlue transition-colors">Gift Cards</a></li>
+                                    <li><a href="track-order.html" class="hover:text-teseryBlue transition-colors">Track Your
+                                            Orders</a></li>
+                                </ul>
+                            </div>
+                            <div class="space-y-6">
+                                <h5 class="font-black text-[13px] uppercase tracking-wider text-black">About Us</h5>
+                                <ul class="space-y-3 text-[13px] font-medium text-textLight">
+                                    <li><a href="about-us.html" class="hover:text-teseryBlue transition-colors">About Daverse</a>
+                                    </li>
+                                    <li><a href="customer-reviews.html" class="hover:text-teseryBlue transition-colors">Customer Reviews</a>
+                                    </li>
+                                    <li><a href="contact.html" class="hover:text-teseryBlue transition-colors">Contact Us</a></li>
+                                </ul>
+                            </div>
+                            <div
+                                class="bg-gray-50 p-6 rounded-xl flex flex-col items-center justify-center text-center">
+                                <div
+                                    class="bg-yellow-400 text-black font-black text-2xl px-6 py-2 rounded-lg border-2 border-black rotate-6 mb-4">
+                                    VIP</div>
+                                <p class="text-[11px] font-bold uppercase tracking-widest text-[#666]">Join our
+                                    exclusive fleet program</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Icons -->
+            <div class="flex items-center gap-5">
+                <button class="hover:text-teseryBlue transition-colors"><i data-lucide="search"
+                        class="w-5 h-5"></i></button>
+                <button class="hover:text-teseryBlue transition-colors hidden sm:block"><i data-lucide="user"
+                        class="w-5 h-5"></i></button>
+                <div class="relative cursor-pointer hover:text-teseryBlue transition-colors" id="cart-btn">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span id="cart-count"
+                        class="absolute -top-1.5 -right-1.5 bg-teseryBlue text-white text-[9px] font-bold w-4 h-4 flex items-center justify-center rounded-full">0</span>
+                </div>
+                <button class="lg:hidden" id="menu-btn"><i data-lucide="menu" class="w-6 h-6"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="min-h-[60vh] py-24 bg-teseryBg">
+        <div class="grid-container flex items-center justify-center flex-col text-center space-y-6">
+            <h1 class="text-4xl md:text-6xl font-black uppercase font-heading tracking-tighter text-black">Faq</h1>
+            <p class="text-textLight text-lg max-w-2xl">This page is currently being updated for the 2026 fleet. Check back soon for the ultimate faq experience.</p>
+            <a href="index.html" class="tesery-btn mt-8 inline-block">Return to Home</a>
+        </div>
+    </main>
+
+<!-- Footer -->
+    <footer class="bg-teseryBg pt-8 pb-8 border-t border-gray-200">
+        <div class="grid-container">
+            <div class="flex flex-wrap lg:flex-nowrap gap-12 mb-20">
+                <!-- Col 1: About Us -->
+                <div class="w-full md:w-[45%] lg:basis-[15%] space-y-6">
+                    <h5 class="font-black text-[13px] uppercase tracking-wider text-black">About Us</h5>
+                    <ul class="space-y-3 text-[13px] font-medium text-textLight">
+                        <li><a href="about-us.html" class="hover:text-teseryBlue transition-colors">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-teseryBlue transition-colors">Contact & Technical Support</a></li>
+                        <li><a href="partners.html" class="hover:text-teseryBlue transition-colors">Partners</a></li>
+                        <li><a href="wholesale.html" class="hover:text-teseryBlue transition-colors">Wholesale Development</a></li>
+                        <li><a href="hub.html" class="hover:text-teseryBlue transition-colors">Daverse Hub</a></li>
+                        <li><a href="contact.html" class="hover:text-teseryBlue transition-colors">Complaints & Suggestions</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 2: Policies -->
+                <div class="w-full md:w-[45%] lg:basis-[15%] space-y-6">
+                    <h5 class="font-black text-[13px] uppercase tracking-wider text-black">Policies</h5>
+                    <ul class="space-y-3 text-[13px] font-medium text-textLight">
+                        <li><a href="payment-methods.html" class="hover:text-teseryBlue transition-colors">Payment Methods</a></li>
+                        <li><a href="return-policy.html" class="hover:text-teseryBlue transition-colors">Return Policy</a></li>
+                        <li><a href="refund-policy.html" class="hover:text-teseryBlue transition-colors">Refund Policy</a></li>
+                        <li><a href="shipping-policy.html" class="hover:text-teseryBlue transition-colors">Shipping Policy</a></li>
+                        <li><a href="terms-of-service.html" class="hover:text-teseryBlue transition-colors">Terms of Service</a></li>
+                        <li><a href="privacy-policy.html" class="hover:text-teseryBlue transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Programs -->
+                <div class="w-full md:w-[45%] lg:basis-[15%] space-y-6">
+                    <h5 class="font-black text-[13px] uppercase tracking-wider text-black">Programs</h5>
+                    <ul class="space-y-3 text-[13px] font-medium text-textLight">
+                        <li><a href="affiliate.html" class="hover:text-teseryBlue transition-colors">Affiliate Program</a></li>
+                        <li><a href="fleet-membership.html" class="hover:text-teseryBlue transition-colors">Fleet Membership</a></li>
+                        <li><a href="customer-reviews.html" class="hover:text-teseryBlue transition-colors">Reviews</a></li>
+                        <li><a href="coupons.html" class="hover:text-teseryBlue transition-colors">Coupons</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Service -->
+                <div class="w-full md:w-[45%] lg:basis-[15%] space-y-6">
+                    <h5 class="font-black text-[13px] uppercase tracking-wider text-black">Service</h5>
+                    <ul class="space-y-3 text-[13px] font-medium text-textLight">
+                        <li><a href="installation-guide.html" class="hover:text-teseryBlue transition-colors">Installation Guide</a></li>
+                        <li><a href="track-order.html" class="hover:text-teseryBlue transition-colors">Track Order</a></li>
+                        <li><a href="customer-reviews.html" class="hover:text-teseryBlue transition-colors">Customer Reviews</a></li>
+                        <li><a href="procedures.html" class="hover:text-teseryBlue transition-colors">User Manuals</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 5: Newsletter & Social -->
+                <div class="w-full md:w-full lg:basis-[25%] space-y-8">
+                    <div class="space-y-4">
+                        <h5 class="text-xl font-bold font-heading text-black leading-tight">Join the Daverse <br>
+                            Community</h5>
+                        <p class="text-[12px] text-textLight leading-relaxed">Subscribe to receive exclusive promotions,
+                            updates on discounts, top products, and special offers.</p>
+                        <div class="flex border border-gray-200">
+                            <input type="email" placeholder="Enter your email"
+                                class="w-full bg-white border-none p-3 text-[12px] font-medium outline-none">
+                            <button class="bg-black text-white px-4 hover:bg-teseryBlue transition-colors"><i
+                                    data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 pt-2">
+                        <a href="#"
+                            class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-teseryBlue hover:text-white transition-all"><i
+                                data-lucide="facebook" class="w-4 h-4"></i></a>
+                        <a href="#"
+                            class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-teseryBlue hover:text-white transition-all"><i
+                                data-lucide="instagram" class="w-4 h-4"></i></a>
+                        <a href="#"
+                            class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-teseryBlue hover:text-white transition-all"><i
+                                data-lucide="twitter" class="w-4 h-4"></i></a>
+                        <a href="#"
+                            class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-teseryBlue hover:text-white transition-all"><i
+                                data-lucide="youtube" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright Section -->
+            <div class="pt-8 border-t border-gray-100 mt-8">
+                <div class="flex flex-col gap-6">
+                    <!-- Copyright Line -->
+                    <div class="text-[11px] text-textLight font-medium">
+                        © 2021-2026 DAVERSE RIDES. All Rights Reserved.
+                    </div>
+
+                    <!-- Actions & Payments Row -->
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                        <!-- Follow on Shop Button -->
+                        <div class="flex items-center">
+                            <button class="bg-[#5a31f4] text-white px-5 py-2.5 rounded-full flex items-center gap-2 text-[13px] font-bold transition-transform hover:scale-105 shadow-md">
+                                <i data-lucide="heart" class="w-4 h-4 fill-white"></i>
+                                Follow on <span class="font-black">shop</span>
+                            </button>
+                        </div>
+
+                        <!-- Currency, Language & Payments -->
+                        <div class="flex flex-wrap items-center justify-center md:justify-end gap-6">
+                            <!-- Selectors -->
+                            <div class="flex items-center gap-4 text-[11px] font-bold text-black border-r border-gray-200 pr-6">
+                                <button class="flex items-center gap-1 hover:text-teseryBlue transition-colors uppercase tracking-widest">
+                                    USD <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button class="flex items-center gap-1 hover:text-teseryBlue transition-colors uppercase tracking-widest">
+                                    English <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+
+                            <!-- Payment Icons -->
+                            <div class="flex flex-wrap items-center gap-4 opacity-80">
+                                <!-- Amazon -->
+                                <div class="w-10 h-7 border border-gray-200 rounded flex items-center justify-center bg-white hover:border-teseryBlue transition-colors group/pay">
+                                    <svg class="w-6 h-4 group-hover/pay:scale-110 transition-transform" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M25.438 12.333c-3.125 0-10.43 1.144-10.43 10.155 0 8.01 5.234 9.155 7.828 9.155 4.387 0 6.64-2.651 6.64-2.651s.292 2.052.292 2.38c0 .245.18.245.412.245h4.155c.245 0 .341-.122.341-.424v-11.85c0-4.06-2.584-7.008-9.238-7.008zm1.096 15.341c-.964 2.144-3.524 2.645-5.111 2.645-2.584 0-4.012-1.742-4.012-4.14 0-3.328 2.028-5.7 6.463-5.7h2.66v7.195z" fill="#000"/><path d="M11.967 36.31c2.14-.852 5.09-1.29 7.884-.71 3.551.728 9.4 3.75 14.887 1.487 1.258-.52 2.387-1.424 2.387-1.424s-.304 1.206-.902 1.838l-1.071 1.042c-.22.203-.04.423.237.288 1.96-1.018 5.755-3.801 6.34-8.814.048-.44-.452-.61-.75-.325l-2.062 1.947c-.203.186-.39.119-.441-.118-.49-2.305-1.933-4.225-1.933-4.225s.627-.136 1.152-.136l4.613-.017c.508 0 .508-.424.508-.424v-2.39c0-.424-.44-.44-.44-.44h-8.067s-11.833-2.043-16.711 7.271c-.39.728-1.551 2.651-4.881 3.255-1.444.271-2.902.136-2.902.136s1.085.119 2.152-.181z" fill="#FF9900"/></svg>
+                                </div>
+                                <!-- Amex -->
+                                <div class="w-10 h-7 border border-gray-200 rounded flex items-center justify-center bg-white hover:border-teseryBlue transition-colors group/pay">
+                                    <svg class="w-8 h-8 group-hover/pay:scale-110 transition-transform" viewBox="0 0 32 32"><path fill="#016fd0" d="M0 0h32v32H0z"/><path fill="#fff" d="M12.923 15.692h1.692l.615 1.692h-2.923l-.308.769c-.067.16-.067.23-.067.734v3.873h1.385l.154-.308h1.692l.154.308h3.923l.077-.154.077-.154h-1.615l-.462-1.385h1.231l.615 1.692h1.154l-.077-.077c.307.077.538.154.769.154a.769.769 0 0 0 .769-.769c0-.528-.431-.769-1.077-1.154l-.308-.154l.385-.462c.385-.462.615-.846.615-1.385c0-.985-.708-1.692-1.769-1.692h-1.692l-.154.308h-1.077l-.615-1.692h-1.231l-.231.538-.231.539h-1.692l-.615-1.692H14.154zm2.462.923l-.154.308h.616s.12 0 .154-.077l.076-.154.077-.077zm.461 4.308l-.154.308h.307s.12 0 .154-.077l.154-.231.114-.308zm.924-4.308l-.077.231h.308s.12 0 .154-.077l.217-.154l.09-.231zm2.307.923c.313 0 .539.141.539.462 0 .341-.226.538-.539.538s-.385.077-.385.077v-1.077zm-.23 3.385l-.231.692h.615s.208 0 .23-.077c.023-.077.126-.385.126-.462 0-.077-.183-.153-.46-.153zM10.77 15.692h1l.307.923h-1.615zm-.924.933l.231.682h.461l-.692-1.615zm1.539 0l-.307.769h.692zm-.923 1.231v.616h.615s-.077 0-.077-.077l-.213-.539zm.923 0l-.307.846h.692l-.385-.846zm-.462 2.308l.308.846h1.154l-.462-.846zm.154.308c0 .245.023.332.077.385.054.053.15.077.385.077h.307l-.308-.462zM3.462 11.077L2.154 14.615v3.462h3.462V14.615l-1.308-3.538h-.846zm-.462 4.462l.615-1.692.615 1.692zM7.154 11.077v7h3.462v-7zm1.154 1.154H9.615v4.692H8.308zM14.923 11.077l-.615 1.692-.615-1.692h-.924l-.153.23.153.232l.616 1.692-1 .017-.153.214.153.245l1.01.012L12.384 16l-.153.215.153.215h1.23s.23-.615.308-.77l.385.847h1.154L14.154 14l1.308-2.923zm.539 0v7h1.154v-3H19.385c1.455 0 2.307-1.031 2.307-2s-.852-2-2.307-2zm1.154 1.154h2.385a.769.769 0 1 1 0 1.538H16.616zm6.615-1.154v7h4.077v-1.154h-2.923v-1.692h2.231V15.31h-2.231v-1.692h2.923v-1.154zM24.08 11.077l-1 1.692.923 1.538-1 1.77L24 18.077h1.385l-.385-.846 1.154-.385-.308-.692 1 .308-.385-.847L28 14.308l-1.154-.539.385-.692-1.077.23.538-1.077-1.154-.461.308-1.015z"/></svg>
+                                </div>
+                                <!-- Apple Pay -->
+                                <div class="w-10 h-7 border border-gray-200 rounded flex items-center justify-center bg-white hover:border-teseryBlue transition-colors group/pay">
+                                    <svg class="w-8 h-8 group-hover/pay:scale-110 transition-transform" viewBox="0 0 50 50"><path d="M34.939 12.352c1.944-2.427 1.838-4.634 1.777-5.1-.107-.123-.199-.123-.277-.107-2.618.337-4.489 2.381-5.656 3.655-1.42 1.45-2.64 3.731-2.21 5.4 0 .092.09.11.11.11s.57.06 1.54-.35c1.78-.71 3.51-2.12 4.71-3.6zM35.631 29.894c.03-3.666 3.238-5.32 3.398-5.412a.153.153 0 0 0 .015-.246c-1.841-2.671-4.697-3.04-5.694-3.071-2.288-.107-4.542 1.487-5.7 1.487-1.258 0-3.01-1.396-4.9-1.365-2.523.031-4.852 1.472-6.142 3.731-2.651 4.542-.69 11.238 1.879 14.968 1.258 1.833 2.762 3.864 4.735 3.8 1.9-.062 2.614-1.218 4.908-1.218 2.272 0 2.949 1.218 4.926 1.187 2.029-.031 3.328-1.834 4.557-3.627 1.442-2.112 2.016-4.148 2.043-4.256a.152.152 0 0 0-.012-.136z"/><path d="M12.754 12.569h3.765l1.64 5.341c.214.736.337 1.228.49 1.84.184.737.338 1.411.49 2.21.154.951.246 1.473.307 2.272.03.491.03.491.123 0 .153-1.042.338-2.028.522-2.824.184-.796.398-1.594.613-2.3s.46-1.444.614-1.93l1.812-4.61h4.043L21.411 26h-4.269zm24.606 0l-.123.492v8.902c0 .493.033.725.101.89a.86.86 0 0 0 .424.425c.166.068.399.101.89.102h1.106V26h-7.14v-2.613h1.106c.49 0 .724-.033.9-.101a.86.86 0 0 0 .422-.425c.068-.165.102-.398.102-.89V16.32a8.88 8.88 0 0 1-.368.522l-4.544 6.784L28.169 26h-3.62l.061-.214 4.39-8.471-4.043-4.746h3.985l2.424 3.1c.142.185.281.368.423.551l1.711-3.644zm-7.611 13.431h1.106c.491 0 .726.033.897.102a.86.86 0 0 1 .425.421c.068.167.102.399.102.89v10.3c0 .491-.034.723-.102.89a.86.86 0 0 1-.425.424c-.171.069-.406.102-.897.102h-1.106zm-15.163-.001c-.139 0-.308-.124-.504-.372l-1.92-2.146c-.504-.6-.827-.887-1.105-.887a.4.4 0 0 0-.154.032l-.98.37v1.86c0 .493.033.725.101.893a.855.855 0 0 0 .424.422c.166.069.399.102.89.102h1.106V42h-7.14v-2.611h1.106c.49 0 .724-.033.899-.101a.853.853 0 0 0 .422-.423c.068-.167.102-.399.102-.891V30.347c0-.492-.034-.725-.102-.89a.852.852 0 0 0-.422-.42c-.175-.07-.409-.104-.9-.104H8.448v-2.61h5.86c3.438 0 5.492 1.624 5.492 4.14 0 1.623-.889 2.753-2.148 3.518-.046.031-.077.062-.077.108 0 .046.031.077.077.108z"/></svg>
+                                </div>
+                                <!-- Mastercard -->
+                                <div class="w-10 h-7 border border-gray-200 rounded flex items-center justify-center bg-white hover:border-teseryBlue transition-colors group/pay">
+                                    <svg class="w-7 h-7 group-hover/pay:scale-110 transition-transform" viewBox="0 0 32 32"><circle fill="#eb001b" cx="12" cy="16" r="10"/><circle fill="#f79e1b" cx="20" cy="16" r="10"/><path fill="#ff5f00" d="M16 8.122A9.96 9.96 0 0 0 12.122 16c0 3.1 1.408 5.868 3.633 7.734A9.954 9.954 0 0 0 19.878 16c0-3.1-1.408-5.868-3.633-7.734z"/></svg>
+                                </div>
+                                <!-- Visa -->
+                                <div class="w-10 h-7 border border-gray-200 rounded flex items-center justify-center bg-white hover:border-teseryBlue transition-colors group/pay font-black text-[9px] text-blue-800 italic">
+                                    VISA
+                                </div>
+                                <!-- Google Pay -->
+                                <div class="w-10 h-7 border border-gray-200 rounded flex items-center justify-center bg-white hover:border-teseryBlue transition-colors group/pay">
+                                    <svg class="w-7 h-7 group-hover/pay:scale-110 transition-transform" viewBox="0 0 32 32"><path fill="#ea4335" d="M16 11.23a4.74 4.74 0 0 1 3.35 1.31l2.51-2.51A8.25 8.25 0 0 0 7.82 13.9l2.9 2.25a4.73 4.73 0 0 1 5.28-4.92z"/><path fill="#34a853" d="M16 20.77a4.74 4.74 0 0 1-5.28-3.12l-2.9 2.25a8.25 8.25 0 0 0 14.07 1l-2.51-2.12A4.74 4.74 0 0 1 16 20.77z"/><path fill="#4285f4" d="M31.23 16a15.23 15.23 0 0 0-.23-2.65H16v5.29h8.55a7.3 7.3 0 0 1-3.17 4.81l2.51 2.12a14.5 14.5 0 0 0 7.34-10.42v.85z"/><path fill="#fabc05" d="M7.82 18.1l-2.9-2.25a8.25 8.25 0 0 0 0 5.29l2.9-2.25a4.73 4.73 0 0 1 0-.79z"/></svg>
+                                </div>
+                                <!-- bKash -->
+                                <div class="w-10 h-7 border border-gray-200 rounded flex items-center justify-center bg-white hover:border-teseryBlue transition-colors group/pay p-1">
+                                    <img src="./assets/images/bkash.png" class="w-full h-full object-contain group-hover/pay:scale-110 transition-transform" alt="bKash">
+                                </div>
+                                <!-- Nagad -->
+                                <div class="w-10 h-7 border border-gray-200 rounded flex items-center justify-center bg-white hover:border-teseryBlue transition-colors group/pay p-1">
+                                    <img src="./assets/images/nagad.png" class="w-full h-full object-contain group-hover/pay:scale-110 transition-transform" alt="Nagad">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
 <!-- Sticky Chat Assistant -->
     <div class="fixed bottom-6 right-6 z-[100] flex flex-col items-end gap-3 group/chat">
         <!-- Tooltip -->
@@ -263,164 +980,19 @@
             <a href="contact.html" class="hover:text-teseryBlue border-b pb-4">Support</a>
         </div>
     </div>
-<script type="module" src="./js/script.js"></script>
+
+    <script type="module" src="./js/script.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            new Swiper('.announcement-slider', {
-                loop: true,
-                speed: 800,
-                autoplay: {
-                    delay: 4000,
-                    disableOnInteraction: false,
-                },
-                navigation: {
-                    nextEl: '.ann-next',
-                    prevEl: '.ann-prev',
-                },
-            });
-
-            // 3D Carousel Implementation (Faithful to Original Snippet with Infinite Loop)
-            (function() {
-                "use strict";
-
-                var carousel = document.getElementsByClassName('carousel-3d')[0],
-                    slider = carousel.getElementsByClassName('carousel-3d__slider')[0],
-                    items = carousel.getElementsByClassName('carousel-3d__slider__item'),
-                    prevBtn = carousel.getElementsByClassName('carousel-3d__prev')[0],
-                    nextBtn = carousel.getElementsByClassName('carousel-3d__next')[0];
-
-                var width, height, originalCount,
-                    currIndex = 1,
-                    isTransitioning = false,
-                    interval, intervalTime = 4000;
-
-                function init() {
-                    // Pre-cloning to create infinite loop
-                    originalCount = items.length;
-                    var originalItems = Array.from(items);
-                    
-                    // Clone items at the end
-                    originalItems.forEach(item => {
-                        let clone = item.cloneNode(true);
-                        slider.appendChild(clone);
-                    });
-                    
-                    // Clone items at the beginning
-                    originalItems.slice().reverse().forEach(item => {
-                        let clone = item.cloneNode(true);
-                        slider.insertBefore(clone, slider.firstChild);
-                    });
-
-                    // Set starting index to the first real item (offset by cloning)
-                    currIndex = originalCount + 1;
-                    
-                    resize();
-                    move(currIndex, false); // No animation on start
-                    bindEvents();
-                    timer();
-                    
-                    // Re-initialize Lucide for clones
-                    if (typeof lucide !== 'undefined') lucide.createIcons();
-                }
-
-                function resize() {
-                    width = Math.max(window.innerWidth * .28, 280);
-                    if (window.innerWidth < 768) width = window.innerWidth * 0.9;
-                    if (window.innerWidth >= 1280) width = 400;
-                    
-                    height = 430;
-                    slider.style.width = (width * items.length) + "px";
-
-                    for (var i = 0; i < items.length; i++) {
-                        items[i].style.width = (width - 30) + "px";
-                        items[i].style.height = height + "px";
-                    }
-                    move(currIndex, false);
-                }
-
-                function move(index, animate = true) {
-                    if (isTransitioning && animate) return;
-                    
-                    if (animate) {
-                        slider.style.transition = "transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)";
-                        isTransitioning = true;
-                    } else {
-                        slider.style.transition = "none";
-                    }
-
-                    currIndex = index;
-
-                    // Apply 3D styling to all items (Original + Clones)
-                    for (var i = 0; i < items.length; i++) {
-                        let item = items[i],
-                            box = item.getElementsByClassName('item__3d-frame')[0];
-                        if (i == (index - 1)) {
-                            item.classList.add('carousel-3d__slider__item--active');
-                            box.style.transform = "perspective(1200px) translate3d(0, 0, 40px)";
-                            item.style.opacity = "1";
-                            item.style.zIndex = "10";
-                        } else {
-                            item.classList.remove('carousel-3d__slider__item--active');
-                            var rot = (i < (index - 1) ? 35 : -35);
-                            box.style.transform = "perspective(1200px) rotateY(" + rot + "deg) translate3d(0, 0, -50px)";
-                            item.style.opacity = "0.7";
-                            item.style.zIndex = "5";
-                        }
-                    }
-
-                    var viewportWidth = carousel.querySelector('.carousel-3d__body').offsetWidth;
-                    var translate = (index - 1) * -width + (viewportWidth / 2) - (width / 2);
-                    slider.style.transform = "translate3d(" + translate + "px, 0, 0)";
-
-                    if (animate) {
-                        setTimeout(() => {
-                            checkInfiniteLoop();
-                            isTransitioning = false;
-                        }, 800);
-                    }
-                }
-
-                function checkInfiniteLoop() {
-                    slider.style.transition = "none";
-                    if (currIndex <= originalCount) {
-                        move(currIndex + originalCount, false);
-                    } else if (currIndex > originalCount * 2) {
-                        move(currIndex - originalCount, false);
-                    }
-                    // Force reflow
-                    slider.offsetHeight;
-                }
-
-                function timer() {
-                    clearInterval(interval);
-                    interval = setInterval(() => {
-                        move(currIndex + 1);
-                    }, intervalTime);
-                }
-
-                function prev() {
-                    move(currIndex - 1);
-                    timer();
-                }
-
-                function next() {
-                    move(currIndex + 1);
-                    timer();
-                }
-
-                function bindEvents() {
-                    window.addEventListener('resize', resize);
-                    prevBtn.addEventListener('click', prev);
-                    nextBtn.addEventListener('click', next);
-                }
-
-                init();
-            })();
-
-            // Ensure icons are initialized
-            if (typeof lucide !== 'undefined') {
-                lucide.createIcons();
+            if (document.querySelector('.announcement-slider')) {
+                new Swiper('.announcement-slider', {
+                    loop: true, speed: 800, autoplay: { delay: 4000, disableOnInteraction: false },
+                    navigation: { nextEl: '.ann-next', prevEl: '.ann-prev' },
+                });
             }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         });
     </script>
-
+    
+</body>
+</html>
